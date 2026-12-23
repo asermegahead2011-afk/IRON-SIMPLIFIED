@@ -223,10 +223,10 @@
 
       <nav class="hidden lg:flex items-center gap-7 text-[11px] font-mono uppercase tracking-[0.16em] text-muted">
         <a href="#system" class="hover:text-gold transition-colors">System</a>
+        <a href="#storefront" class="hover:text-gold transition-colors">Playbooks</a>
         <a href="#logbook" class="hover:text-gold transition-colors">Logbook</a>
         <a href="#scan" class="hover:text-gold transition-colors">Physique Scan</a>
         <a href="#ai-brain" class="hover:text-gold transition-colors">AI Brain</a>
-        <a href="#storefront" class="hover:text-gold transition-colors">Playbooks</a>
         <a href="#faq" class="hover:text-gold transition-colors">FAQ</a>
       </nav>
 
@@ -415,7 +415,120 @@
     </div>
   </section>
 
-  <!-- 3. LIVE INTERACTIVE LOGBOOK SANDBOX -->
+  <!-- 3. PLAYBOOKS & COMPLETE BUNDLE STOREFRONT -->
+  <section id="storefront" class="py-20 sm:py-28 border-t border-white/[0.06] bg-elevated/35 relative overflow-hidden">
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[620px] h-[360px] rounded-full bg-gold/[0.05] blur-[150px] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Digital Playbooks</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">Choose Your <span class="gold-text">System</span></h2>
+        <p class="text-muted text-sm sm:text-base mt-3">Zero fluff. Evidence-based manuals built for immediate execution inside and outside the gym. Instant PDF &amp; CSV download.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+        <!-- Book 1: Training & Execution -->
+        <div class="glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-[10px] tracking-widest mb-5">
+              <span class="text-gold font-semibold">BOOK 01</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-muted">PDF • v3.0</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white leading-tight">Training &amp; Execution</h3>
+            <p class="text-xs font-mono text-gold/90 uppercase tracking-wider mt-1">The Discipline Playbook</p>
+            <p class="text-sm text-muted mt-4 leading-relaxed">Master weekly hard volume, 0–3 RIR calibration, fixed splits, and double-progression logbooks.</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-gray-200">
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Weekly Hard Volume (10–20 sets/wk)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Proximity to Failure (0–3 RIR rules)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>3, 4 &amp; 5-day Fixed Split templates</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Pre &amp; Post-Session Checklist</span></li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
+            <div class="flex items-baseline justify-between">
+              <span class="font-mono text-3xl font-bold text-white">$29</span>
+              <span class="font-mono text-[10px] text-muted uppercase">One-time payment</span>
+            </div>
+            <button type="button" onclick="addToCart('book1')" class="w-full py-3.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian border border-gold/40 text-white font-display font-bold text-sm transition-all">
+              Add Book 1 to Cart
+            </button>
+            <button type="button" onclick="openPreview('book1')" class="w-full py-2.5 rounded-xl font-mono text-[11px] uppercase tracking-wider text-muted hover:text-gold transition-colors">
+              Preview Chapter →
+            </button>
+          </div>
+        </div>
+
+        <!-- Complete System Bundle (Featured) -->
+        <div class="relative rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-[#1E1C14] via-[#141418] to-obsidian border-2 border-gold shadow-2xl flex flex-col justify-between lg:-translate-y-3">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-obsidian font-mono text-[10px] font-bold uppercase tracking-[0.16em] shadow-lg">
+            Best Value • Save $13
+          </div>
+          <div>
+            <div class="flex items-center justify-between font-mono text-[10px] tracking-widest mb-5 mt-1">
+              <span class="text-goldLight font-semibold">COMPLETE BUNDLE</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/35 text-gold">PDF + CSV</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">Complete System Bundle</h3>
+            <p class="text-xs font-mono text-gold uppercase tracking-wider mt-1">Both Books + Editable Logbook</p>
+            <p class="text-sm text-gray-200 mt-4 leading-relaxed">The full training, nutrition, recovery, and progression operating system in one instant download.</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-white">
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span><strong>Book 1:</strong> Training &amp; Execution (PDF)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span><strong>Book 2:</strong> Fuel &amp; Recovery (PDF)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span><strong>Bonus:</strong> Editable Weekly Logbook (CSV)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Lifetime v3.x updates included</span></li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-6 border-t border-gold/25 space-y-3">
+            <div class="flex items-baseline justify-between">
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-mono text-4xl font-bold gold-text">$45</span>
+                <span class="font-mono text-sm text-muted line-through">$58</span>
+              </div>
+              <span class="font-mono text-[10px] text-gold uppercase">Instant access</span>
+            </div>
+            <button type="button" onclick="addToCart('bundle')" class="w-full py-4 rounded-xl btn-gold font-display font-bold text-sm tracking-wide">
+              Add Bundle to Cart — $45
+            </button>
+            <button type="button" onclick="openPreview('bundle')" class="w-full py-2.5 rounded-xl font-mono text-[11px] uppercase tracking-wider text-gold/90 hover:text-goldLight transition-colors">
+              View Bundle Contents →
+            </button>
+          </div>
+        </div>
+
+        <!-- Book 2: Fuel & Recovery -->
+        <div class="glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-[10px] tracking-widest mb-5">
+              <span class="text-gold font-semibold">BOOK 02</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-muted">PDF • v3.0</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white leading-tight">Fuel &amp; Recovery</h3>
+            <p class="text-xs font-mono text-gold/90 uppercase tracking-wider mt-1">Nutrition &amp; Adaptation Manual</p>
+            <p class="text-sm text-muted mt-4 leading-relaxed">Fuel the training signal. Protect lean tissue during cuts, dial in calories, and recover on schedule.</p>
+            <ul class="mt-6 space-y-2.5 text-sm text-gray-200">
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Daily Protein (1.6–2.4 g/kg/day)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Recomp, Lean Gain &amp; Cut adjustments</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>7–9 Hour Sleep &amp; Deload protocol</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Daily Recovery Checklist</span></li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
+            <div class="flex items-baseline justify-between">
+              <span class="font-mono text-3xl font-bold text-white">$29</span>
+              <span class="font-mono text-[10px] text-muted uppercase">One-time payment</span>
+            </div>
+            <button type="button" onclick="addToCart('book2')" class="w-full py-3.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian border border-gold/40 text-white font-display font-bold text-sm transition-all">
+              Add Book 2 to Cart
+            </button>
+            <button type="button" onclick="openPreview('book2')" class="w-full py-2.5 rounded-xl font-mono text-[11px] uppercase tracking-wider text-muted hover:text-gold transition-colors">
+              Preview Chapter →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LIVE INTERACTIVE LOGBOOK SANDBOX -->
   <section id="logbook" class="py-20 sm:py-28 border-t border-white/[0.06] bg-elevated/35">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="text-center max-w-2xl mx-auto mb-12">
@@ -493,7 +606,7 @@
     </div>
   </section>
 
-  <!-- 4. UPGRADED 8-STEP PHYSIQUE SCAN & RESULTS DASHBOARD -->
+  <!-- 5. UPGRADED 8-STEP PHYSIQUE SCAN & RESULTS DASHBOARD -->
   <section id="scan" class="py-20 sm:py-28 border-t border-white/[0.06]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="text-center max-w-2xl mx-auto mb-10">
@@ -700,7 +813,7 @@
     </div>
   </section>
 
-  <!-- 4B. IRON AI BRAIN (POWERED BY GEMINI API) -->
+  <!-- 6. IRON AI BRAIN (POWERED BY GEMINI API) -->
   <section id="ai-brain" class="py-20 sm:py-28 border-t border-white/[0.06] bg-obsidian relative overflow-hidden">
     <div class="absolute top-1/3 right-0 w-[520px] h-[520px] rounded-full bg-gold/[0.05] blur-[150px] pointer-events-none"></div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal relative z-10">
@@ -926,7 +1039,7 @@
     </div>
   </section>
 
-  <!-- 6. STANDALONE REAL-TIME CALCULATOR -->
+  <!-- 7. STANDALONE REAL-TIME CALCULATOR -->
   <section id="calculator" class="hidden py-20 sm:py-28 border-t border-white/[0.06]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="text-center max-w-2xl mx-auto mb-12">
@@ -976,122 +1089,37 @@
     </div>
   </section>
 
-  <!-- FAQ & FOOTER -->
-  <section id="faq" class="py-20 border-t border-white/10"><div class="max-w-3xl mx-auto px-4"><h2 class="font-display font-bold text-3xl text-center mb-8">Questions</h2><div class="accordion-item border-b border-white/10"><button type="button" class="accordion-trigger w-full flex justify-between gap-4 py-4 text-left text-white">What is RIR?<span class="accordion-plus text-gold">+</span></button><div class="accordion-body"><p class="pb-4 text-muted">Reps in reserve: how many clean reps you could still do when you end a set. Aim for 1–3 on compounds and 0–2 on isolations.</p></div></div><div class="accordion-item border-b border-white/10"><button type="button" class="accordion-trigger w-full flex justify-between gap-4 py-4 text-left text-white">What is double progression?<span class="accordion-plus text-gold">+</span></button><div class="accordion-body"><p class="pb-4 text-muted">Keep the weight until you hit the top of your rep range on all sets at your target RIR, then add load.</p></div></div><div class="accordion-item border-b border-white/10"><button type="button" class="accordion-trigger w-full flex justify-between gap-4 py-4 text-left text-white">What is in the Complete Bundle?<span class="accordion-plus text-gold">+</span></button><div class="accordion-body"><p class="pb-4 text-muted">Both playbooks as PDFs plus an editable weekly logbook (CSV).</p></div></div><div class="accordion-item border-b border-white/10"><button type="button" class="accordion-trigger w-full flex justify-between gap-4 py-4 text-left text-white">Is this medical advice?<span class="accordion-plus text-gold">+</span></button><div class="accordion-body"><p class="pb-4 text-muted">No. It is educational only. Talk to a qualified professional about injuries or medical conditions.</p></div></div></div></section>
-  <footer class="border-t border-white/10 py-10 px-4 text-sm text-muted"><div class="max-w-3xl mx-auto space-y-3"><p class="font-display font-bold text-white">Iron Simplified</p><p>Contact: [your email]</p><details><summary class="cursor-pointer">Privacy</summary><p class="mt-2">What you enter in the AI coach (such as age, sex, height, weight and notes) is sent to Google’s Gemini API to generate a reply.</p></details><details><summary class="cursor-pointer">Refunds</summary><p class="mt-2">[Write your refund policy here]</p></details></div></footer>
-
-  <!-- 5. PLAYBOOKS & COMPLETE BUNDLE STOREFRONT -->
-  <section id="storefront" class="py-20 sm:py-28 border-t border-white/[0.06] bg-elevated/35 relative overflow-hidden">
-    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[620px] h-[360px] rounded-full bg-gold/[0.05] blur-[150px] pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal relative z-10">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Digital Playbooks</span>
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">Choose Your <span class="gold-text">System</span></h2>
-        <p class="text-muted text-sm sm:text-base mt-3">Zero fluff. Evidence-based manuals built for immediate execution inside and outside the gym. Instant PDF &amp; CSV download.</p>
+  <!-- 8. FAQ & FOOTER -->
+  <section id="faq" class="py-20 border-t border-white/10">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="font-display font-bold text-3xl text-center mb-8">Questions</h2>
+      <div class="accordion-item border-b border-white/10">
+        <button type="button" class="accordion-trigger w-full flex justify-between gap-4 py-4 text-left text-white">What is RIR?<span class="accordion-plus text-gold">+</span></button>
+        <div class="accordion-body"><p class="pb-4 text-muted">Reps in reserve: how many clean reps you could still do when you end a set. Aim for 1–3 on compounds and 0–2 on isolations.</p></div>
       </div>
-
-      <div class="grid lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
-        <!-- Book 1: Training & Execution -->
-        <div class="glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[10px] tracking-widest mb-5">
-              <span class="text-gold font-semibold">BOOK 01</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-muted">PDF • v3.0</span>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-white leading-tight">Training &amp; Execution</h3>
-            <p class="text-xs font-mono text-gold/90 uppercase tracking-wider mt-1">The Discipline Playbook</p>
-            <p class="text-sm text-muted mt-4 leading-relaxed">Master weekly hard volume, 0–3 RIR calibration, fixed splits, and double-progression logbooks.</p>
-            <ul class="mt-6 space-y-2.5 text-sm text-gray-200">
-              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Weekly Hard Volume (10–20 sets/wk)</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Proximity to Failure (0–3 RIR rules)</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>3, 4 &amp; 5-day Fixed Split templates</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Pre &amp; Post-Session Checklist</span></li>
-            </ul>
-          </div>
-          <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
-            <div class="flex items-baseline justify-between">
-              <span class="font-mono text-3xl font-bold text-white">$29</span>
-              <span class="font-mono text-[10px] text-muted uppercase">One-time payment</span>
-            </div>
-            <button type="button" onclick="addToCart('book1')" class="w-full py-3.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian border border-gold/40 text-white font-display font-bold text-sm transition-all">
-              Add Book 1 to Cart
-            </button>
-            <button type="button" onclick="openPreview('book1')" class="w-full py-2.5 rounded-xl font-mono text-[11px] uppercase tracking-wider text-muted hover:text-gold transition-colors">
-              Preview Chapter →
-            </button>
-          </div>
-        </div>
-
-        <!-- Complete System Bundle (Featured) -->
-        <div class="relative rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-[#1E1C14] via-[#141418] to-obsidian border-2 border-gold shadow-2xl flex flex-col justify-between lg:-translate-y-3">
-          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-obsidian font-mono text-[10px] font-bold uppercase tracking-[0.16em] shadow-lg">
-            Best Value • Save $13
-          </div>
-          <div>
-            <div class="flex items-center justify-between font-mono text-[10px] tracking-widest mb-5 mt-1">
-              <span class="text-goldLight font-semibold">COMPLETE BUNDLE</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/35 text-gold">PDF + CSV</span>
-            </div>
-            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">Complete System Bundle</h3>
-            <p class="text-xs font-mono text-gold uppercase tracking-wider mt-1">Both Books + Editable Logbook</p>
-            <p class="text-sm text-gray-200 mt-4 leading-relaxed">The full training, nutrition, recovery, and progression operating system in one instant download.</p>
-            <ul class="mt-6 space-y-2.5 text-sm text-white">
-              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span><strong>Book 1:</strong> Training &amp; Execution (PDF)</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span><strong>Book 2:</strong> Fuel &amp; Recovery (PDF)</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span><strong>Bonus:</strong> Editable Weekly Logbook (CSV)</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Lifetime v3.x updates included</span></li>
-            </ul>
-          </div>
-          <div class="mt-8 pt-6 border-t border-gold/25 space-y-3">
-            <div class="flex items-baseline justify-between">
-              <div class="flex items-baseline gap-2.5">
-                <span class="font-mono text-4xl font-bold gold-text">$45</span>
-                <span class="font-mono text-sm text-muted line-through">$58</span>
-              </div>
-              <span class="font-mono text-[10px] text-gold uppercase">Instant access</span>
-            </div>
-            <button type="button" onclick="addToCart('bundle')" class="w-full py-4 rounded-xl btn-gold font-display font-bold text-sm tracking-wide">
-              Add Bundle to Cart — $45
-            </button>
-            <button type="button" onclick="openPreview('bundle')" class="w-full py-2.5 rounded-xl font-mono text-[11px] uppercase tracking-wider text-gold/90 hover:text-goldLight transition-colors">
-              View Bundle Contents →
-            </button>
-          </div>
-        </div>
-
-        <!-- Book 2: Fuel & Recovery -->
-        <div class="glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[10px] tracking-widest mb-5">
-              <span class="text-gold font-semibold">BOOK 02</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-muted">PDF • v3.0</span>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-white leading-tight">Fuel &amp; Recovery</h3>
-            <p class="text-xs font-mono text-gold/90 uppercase tracking-wider mt-1">Nutrition &amp; Adaptation Manual</p>
-            <p class="text-sm text-muted mt-4 leading-relaxed">Fuel the training signal. Protect lean tissue during cuts, dial in calories, and recover on schedule.</p>
-            <ul class="mt-6 space-y-2.5 text-sm text-gray-200">
-              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Daily Protein (1.6–2.4 g/kg/day)</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Recomp, Lean Gain &amp; Cut adjustments</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>7–9 Hour Sleep &amp; Deload protocol</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-gold font-bold">✓</span><span>Daily Recovery Checklist</span></li>
-            </ul>
-          </div>
-          <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
-            <div class="flex items-baseline justify-between">
-              <span class="font-mono text-3xl font-bold text-white">$29</span>
-              <span class="font-mono text-[10px] text-muted uppercase">One-time payment</span>
-            </div>
-            <button type="button" onclick="addToCart('book2')" class="w-full py-3.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian border border-gold/40 text-white font-display font-bold text-sm transition-all">
-              Add Book 2 to Cart
-            </button>
-            <button type="button" onclick="openPreview('book2')" class="w-full py-2.5 rounded-xl font-mono text-[11px] uppercase tracking-wider text-muted hover:text-gold transition-colors">
-              Preview Chapter →
-            </button>
-          </div>
-        </div>
+      <div class="accordion-item border-b border-white/10">
+        <button type="button" class="accordion-trigger w-full flex justify-between gap-4 py-4 text-left text-white">What is double progression?<span class="accordion-plus text-gold">+</span></button>
+        <div class="accordion-body"><p class="pb-4 text-muted">Keep the weight until you hit the top of your rep range on all sets at your target RIR, then add load.</p></div>
+      </div>
+      <div class="accordion-item border-b border-white/10">
+        <button type="button" class="accordion-trigger w-full flex justify-between gap-4 py-4 text-left text-white">What is in the Complete Bundle?<span class="accordion-plus text-gold">+</span></button>
+        <div class="accordion-body"><p class="pb-4 text-muted">Both playbooks as PDFs plus an editable weekly logbook (CSV).</p></div>
+      </div>
+      <div class="accordion-item border-b border-white/10">
+        <button type="button" class="accordion-trigger w-full flex justify-between gap-4 py-4 text-left text-white">Is this medical advice?<span class="accordion-plus text-gold">+</span></button>
+        <div class="accordion-body"><p class="pb-4 text-muted">No. It is educational only. Talk to a qualified professional about injuries or medical conditions.</p></div>
       </div>
     </div>
   </section>
+
+  <footer class="border-t border-white/10 py-10 px-4 text-sm text-muted">
+    <div class="max-w-3xl mx-auto space-y-3">
+      <p class="font-display font-bold text-white">Iron Simplified</p>
+      <p>Contact: [your email]</p>
+      <details><summary class="cursor-pointer">Privacy</summary><p class="mt-2">What you enter in the AI coach (such as age, sex, height, weight and notes) is sent to Google’s Gemini API to generate a reply.</p></details>
+      <details><summary class="cursor-pointer">Refunds</summary><p class="mt-2">[Write your refund policy here]</p></details>
+    </div>
+  </footer>
 
   <!-- CHAPTER / BUNDLE PREVIEW MODAL -->
   <div id="preview-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -1109,7 +1137,7 @@
     <div class="w-full max-w-2xl glass-panel border border-gold/45 rounded-3xl p-6 sm:p-8 relative shadow-2xl my-auto">
       <button type="button" onclick="closeCheatSheetModal()" class="no-print absolute top-4 right-4 p-2 text-muted hover:text-white">✕</button>
 
-      <!-- Gate State: Shown if user hasn't run AI Brain yet -->
+      <!-- Gate State -->
       <div id="cs-gate" class="space-y-5">
         <div>
           <span class="font-mono text-[10px] text-gold uppercase tracking-widest">Personalized • Built For You Only</span>
@@ -1128,7 +1156,6 @@
 
       <!-- Personalized Print-Ready Cheat Sheet State -->
       <div id="cs-unlocked" class="hidden space-y-5">
-        <!-- Optional Name / Handle Input (Hidden on Print) -->
         <div class="no-print flex flex-col sm:flex-row sm:items-center gap-3 pb-4 border-b border-white/10">
           <input id="cs-owner-input" type="text" placeholder="Your name or @handle (optional)" oninput="updateCheatSheetOwner(this.value)" class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-xs text-white placeholder:text-muted/60 focus:outline-none" />
           <div class="flex gap-2">
@@ -1141,9 +1168,7 @@
           </div>
         </div>
 
-        <!-- Printable 1-Page Blueprint Area -->
         <div id="personal-cs-print-area" class="p-6 sm:p-7 rounded-2xl bg-[#0B0B0D] border border-gold/40 space-y-5">
-          <!-- Brand Header -->
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-gold/30">
             <div>
               <p class="font-mono text-[10px] tracking-[0.22em] text-gold uppercase">IRON SIMPLIFIED • PERSONAL BLUEPRINT</p>
@@ -1155,7 +1180,6 @@
             </div>
           </div>
 
-          <!-- Profile Summary Strip -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-[11px]">
             <div class="p-3 rounded-xl bg-[#141418] border border-white/10"><span class="text-[9px] text-muted block uppercase">Context</span><span id="pcs-sex-goal" class="text-white font-bold"></span></div>
             <div class="p-3 rounded-xl bg-[#141418] border border-white/10"><span class="text-[9px] text-muted block uppercase">Stats</span><span id="pcs-stats" class="text-white font-bold"></span></div>
@@ -1163,7 +1187,6 @@
             <div class="p-3 rounded-xl bg-[#141418] border border-white/10"><span class="text-[9px] text-muted block uppercase">Frequency</span><span id="pcs-days" class="text-gold font-bold"></span></div>
           </div>
 
-          <!-- Targets Grid -->
           <div class="grid sm:grid-cols-2 gap-3.5">
             <div class="p-4 rounded-xl bg-[#141418] border border-gold/25 space-y-2">
               <p class="font-mono text-[10px] uppercase tracking-widest text-gold">Nutrition Targets</p>
@@ -1179,13 +1202,11 @@
             </div>
           </div>
 
-          <!-- 14-Day Execution Checklist -->
           <div class="p-4 rounded-xl bg-[#141418] border border-white/10">
             <p class="font-mono text-[10px] uppercase tracking-widest text-gold mb-2.5">3-Step 14-Day Execution Checklist</p>
             <ul id="pcs-actions" class="space-y-2 text-xs sm:text-sm text-gray-200"></ul>
           </div>
 
-          <!-- Educational Disclaimer -->
           <p class="pt-3 border-t border-white/10 font-mono text-[10px] text-muted/80 leading-relaxed">
             Disclaimer: This personalized cheat sheet is generated for educational and informational purposes only and does not constitute medical, diagnostic, or clinical nutrition advice. Consult a qualified professional for injuries or medical conditions.
           </p>
@@ -1204,7 +1225,7 @@
       <button id="cart-close-btn" type="button" class="p-2 text-muted hover:text-white">✕</button>
     </div>
     <div id="cart-list" class="flex-1 overflow-y-auto p-6 space-y-4 no-scrollbar"></div>
-    <div class="p-6 border-t border-white/10 bg-elevated/80 space-y-4">
+    <div class="p-6 border-t border-white/10 bg-elevated/80 space-y-3">
       <div class="flex justify-between items-center"><span class="text-sm text-muted">Subtotal</span><span id="cart-subtotal-val" class="font-mono text-2xl font-bold text-white">$0</span></div>
       <button id="cart-checkout-btn" type="button" class="w-full py-4 rounded-xl btn-gold font-display font-bold text-sm disabled:opacity-40">Proceed to Checkout</button>
       <p class="text-center font-mono text-[10px] uppercase tracking-widest text-muted">Checkout by Gumroad</p>
@@ -1368,19 +1389,16 @@
         document.getElementById('r-vol').textContent = `${volNum - 2}–${volNum + 2} sets/wk • 0–3 RIR`;
         document.getElementById('r-proj-label').textContent = `${wks} Weeks`;
 
-        // SVG Macro Rings
         document.getElementById('r-macro-rings').innerHTML = [
           { l: 'Protein', v: `${avgP}g`, pct: 78, col: '#F3D98B' },
           { l: 'Carbs', v: `${cG}g`, pct: 64, col: '#D4AF37' },
           { l: 'Fats', v: `${fG}g`, pct: 42, col: '#9A7B1F' }
         ].map(m => `<div class="flex flex-col items-center"><svg viewBox="0 0 36 36" class="w-16 h-16 -rotate-90"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="${m.col}" stroke-width="3" stroke-dasharray="${m.pct}, 100" stroke-linecap="round"/></svg><span class="font-mono text-xs font-bold text-white mt-1">${m.v}</span><span class="font-mono text-[10px] text-muted">${m.l}</span></div>`).join('');
 
-        // Hard Sets Bar Chart
         document.getElementById('r-sets-chart').innerHTML = [
           { g: 'Chest', s: volNum }, { g: 'Back', s: volNum + 2 }, { g: 'Quads/Hams', s: volNum }, { g: 'Delts/Arms', s: volNum - 2 }
         ].map(x => `<div><div class="flex justify-between mb-1"><span class="text-gray-300">${x.g}</span><span class="text-gold">${x.s} sets</span></div><div class="h-1.5 rounded-full bg-white/10"><div class="h-full rounded-full bg-gradient-to-r from-goldDeep to-goldLight" style="width:${Math.min(100, x.s * 5)}%"></div></div></div>`).join('');
 
-        // Trajectory Curve
         const ys = scanState.goal === 'cut' ? 28 : 92, ye = scanState.goal === 'cut' ? 88 : 26;
         document.getElementById('r-chart-box').innerHTML = `<svg viewBox="0 0 400 115" class="w-full h-full"><line x1="0" y1="100" x2="400" y2="100" stroke="rgba(255,255,255,0.08)"/><path d="M 12 ${ys} C 140 ${ys}, 250 ${ye}, 388 ${ye}" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="${ys}" r="4.5" fill="#070709" stroke="#D4AF37" stroke-width="2"/><circle cx="388" cy="${ye}" r="5.5" fill="#F3D98B"/><text x="12" y="113" fill="#8E929B" font-size="9" font-family="JetBrains Mono">WK 01 (${wKg.toFixed(0)}kg)</text><text x="310" y="113" fill="#D4AF37" font-size="9" font-family="JetBrains Mono">WK ${wks} (${tKg.toFixed(0)}kg)</text></svg>`;
 
@@ -1536,6 +1554,8 @@
     const CHECKOUT_LINKS = { book1: '', book2: '', bundle: '' };
     document.getElementById('cart-checkout-btn').addEventListener('click', () => { if (!cart.length) return; const url = CHECKOUT_LINKS[cart[0].id]; if (url) { window.location.href = url; return; } closeCart(); document.getElementById('checkout-done-modal').classList.remove('hidden'); });
     function resetDemoCheckout() { document.getElementById('checkout-done-modal').classList.add('hidden'); }
+
+    // 8. IRON AI BRAIN (GEMINI API via /api/gemini)
     const aiBrainState = {
       sex: 'man',
       recId: 'bundle',
