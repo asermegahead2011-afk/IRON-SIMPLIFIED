@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IRON SIMPLIFIED — Hard Sets. Measured Logs. Zero Guesswork.</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -49,7 +47,6 @@
     h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* Subtle Museum Film Grain Overlay */
     body::before {
       content: "";
       position: fixed;
@@ -60,13 +57,11 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Liquid Brushed Gold Text */
     .gold-text {
       background: linear-gradient(125deg, #F3D98B 0%, #D4AF37 45%, #9A7B1F 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    /* Brushed Gold Button */
     .btn-gold {
       background: linear-gradient(120deg, #9A7B1F 0%, #D4AF37 35%, #F3D98B 55%, #D4AF37 75%, #9A7B1F 100%);
       background-size: 220% 100%;
@@ -79,7 +74,6 @@
       transform: translateY(-1px);
       box-shadow: 0 14px 36px -8px rgba(243, 217, 139, 0.55);
     }
-    /* Elevated Glass Surfaces */
     .glass-panel {
       background: rgba(17, 17, 22, 0.72);
       backdrop-filter: blur(22px);
@@ -92,7 +86,6 @@
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
-    /* 3D Perspective Tilt */
     .tilt-stage { perspective: 1200px; }
     .tilt-card {
       transform-style: preserve-3d;
@@ -101,7 +94,6 @@
     }
     .tilt-card:hover { box-shadow: 0 24px 60px -20px rgba(212, 175, 55, 0.22); }
 
-    /* Quiz Option Cards */
     .scan-option {
       background: rgba(14, 14, 19, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -123,7 +115,6 @@
       color: #070709;
     }
 
-    /* Scroll Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -131,7 +122,6 @@
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Custom Range Slider */
     input[type="range"].gold-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -152,12 +142,10 @@
       cursor: pointer;
     }
 
-    /* Accordion */
     .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
     .accordion-item.open .accordion-body { max-height: 280px; }
     .accordion-item.open .accordion-plus { transform: rotate(45deg); }
 
-    /* Status Pulse */
     .status-pulse {
       box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.65);
       animation: statusPulse 2.2s infinite;
@@ -180,7 +168,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Clean Print Layout for Personal 1-Page Cheat Sheet */
     @media print {
       body * { visibility: hidden !important; }
       #personal-cs-print-area, #personal-cs-print-area * { visibility: visible !important; }
@@ -222,11 +209,10 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-7 text-[11px] font-mono uppercase tracking-[0.16em] text-muted">
+        <a href="#scan" class="hover:text-gold transition-colors">Physique Scan</a>
         <a href="#system" class="hover:text-gold transition-colors">System</a>
         <a href="#storefront" class="hover:text-gold transition-colors">Playbooks</a>
         <a href="#logbook" class="hover:text-gold transition-colors">Logbook</a>
-        <a href="#scan" class="hover:text-gold transition-colors">Physique Scan</a>
-        <a href="#ai-brain" class="hover:text-gold transition-colors">AI Brain</a>
         <a href="#faq" class="hover:text-gold transition-colors">FAQ</a>
       </nav>
 
@@ -234,7 +220,17 @@
         <button type="button" onclick="openCheatSheetModal()" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg text-[11px] font-mono uppercase tracking-wider text-gold border border-gold/30 hover:bg-gold/10 transition-colors">
           Free Cheat Sheet
         </button>
-        <details id="m-menu" class="lg:hidden"><summary class="list-none cursor-pointer px-3 py-2 rounded-lg border border-white/10 text-white" aria-label="Menu">☰</summary><div class="absolute top-full inset-x-0 bg-obsidian border-b border-white/10 p-4 flex flex-col"><a class="py-3 text-white" href="#system">System</a><a class="py-3 text-white" href="#storefront">Playbooks</a><a class="py-3 text-white" href="#logbook">Logbook</a><a class="py-3 text-white" href="#scan">Physique Scan</a><a class="py-3 text-white" href="#ai-brain">AI Brain</a><a class="py-3 text-white" href="#faq">FAQ</a><button type="button" class="py-3 text-left text-gold" onclick="openCheatSheetModal()">Free Cheat Sheet</button></div></details>
+        <details id="m-menu" class="lg:hidden relative">
+          <summary class="list-none cursor-pointer px-3 py-2 rounded-lg border border-white/10 text-white" aria-label="Menu">☰</summary>
+          <div class="fixed top-16 inset-x-0 bg-obsidian border-b border-white/10 p-4 flex flex-col z-50">
+            <a class="py-3 text-white" href="#scan">Physique Scan</a>
+            <a class="py-3 text-white" href="#system">System</a>
+            <a class="py-3 text-white" href="#storefront">Playbooks</a>
+            <a class="py-3 text-white" href="#logbook">Logbook</a>
+            <a class="py-3 text-white" href="#faq">FAQ</a>
+            <button type="button" class="py-3 text-left text-gold" onclick="openCheatSheetModal()">Free Cheat Sheet</button>
+          </div>
+        </details>
         <button id="cart-open-btn" type="button" class="relative px-3.5 py-2 rounded-lg bg-elevated hover:bg-glass border border-white/10 hover:border-gold/50 transition-all flex items-center gap-2" aria-label="Open Cart">
           <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.9">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -267,7 +263,6 @@
           <p class="text-base sm:text-lg text-muted max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
             A disciplined, evidence-based system for natural hypertrophy. Precision volume ranges, RIR calibration, and double-progression telemetry built into one zero-fluff playbook.
           </p>
-          <!-- Live Telemetry HUD Badges -->
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-9 font-mono text-[11px]">
             <span class="px-3 py-1.5 rounded-lg bg-elevated/90 border border-white/10 text-gray-200"><span class="text-gold font-semibold">VOL:</span> 10–20 sets/wk</span>
             <span class="px-3 py-1.5 rounded-lg bg-elevated/90 border border-white/10 text-gray-200"><span class="text-gold font-semibold">EFFORT:</span> 0–3 RIR</span>
@@ -278,15 +273,13 @@
               Start Physique Scan
             </a>
             <a href="#storefront" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-panel hover:border-gold/45 text-white font-semibold text-sm tracking-wide transition-all text-center">
-              Explore Playbooks
+              Get Bundle — $28.99
             </a>
           </div>
         </div>
 
-        <!-- 3D Mouse-Tilting Playbook Stack -->
         <div class="lg:col-span-5 flex justify-center tilt-stage">
           <div class="tilt-card relative w-full max-w-sm h-[360px] sm:h-[400px] flex items-center justify-center cursor-pointer">
-            <!-- Rear Card: Book 2 -->
             <div class="absolute right-0 sm:right-3 top-6 w-56 sm:w-60 h-72 sm:h-80 rounded-2xl bg-gradient-to-b from-[#17171E] to-[#0B0B0E] border border-white/15 p-5 flex flex-col justify-between shadow-2xl" style="transform: rotate(7deg) translateZ(-20px);">
               <div class="flex justify-between items-center font-mono text-[10px] tracking-widest">
                 <span class="text-gold">BOOK 02</span>
@@ -303,7 +296,6 @@
               </div>
             </div>
 
-            <!-- Front Card: Book 1 -->
             <div class="relative -left-4 sm:-left-6 w-60 sm:w-64 h-80 sm:h-[340px] rounded-2xl bg-gradient-to-b from-[#1C1C24] via-[#111116] to-[#09090C] border border-gold/45 p-6 flex flex-col justify-between shadow-2xl" style="transform: rotate(-2deg) translateZ(35px);">
               <div class="flex justify-between items-center font-mono text-[10px] tracking-widest">
                 <span class="text-gold font-semibold">BOOK 01</span>
@@ -320,12 +312,11 @@
               </div>
             </div>
 
-            <!-- Floating Bundle Chip -->
             <div class="absolute -bottom-1 right-2 sm:right-6 glass-panel border border-gold/35 rounded-xl px-4 py-2.5 shadow-2xl flex items-center gap-3" style="transform: translateZ(60px);">
               <div class="w-7 h-7 rounded-lg bg-gold text-obsidian font-mono font-bold text-xs flex items-center justify-center">✓</div>
               <div>
                 <p class="text-[11px] font-bold text-white leading-none">Complete System Bundle</p>
-                <p class="text-[10px] font-mono text-gold mt-1">BOTH BOOKS + CSV • $45</p>
+                <p class="text-[10px] font-mono text-gold mt-1">BOTH BOOKS + CSV • $28.99</p>
               </div>
             </div>
           </div>
@@ -334,7 +325,222 @@
     </div>
   </section>
 
-  <!-- 2. INTERACTIVE BENTO GRID: THE SIMPLIFIED SYSTEM -->
+  <!-- 2. 8-STEP PHYSIQUE SCAN & RESULTS DASHBOARD (FIRST) -->
+  <section id="scan" class="py-20 sm:py-28 border-t border-white/[0.06]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Diagnostic Telemetry</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">8-Step Physique Scan</h2>
+        <p class="text-muted text-sm sm:text-base mt-3">Generate your personalized calories, SVG macro rings, weekly hard-set bar chart, and projected trajectory curve before you buy.</p>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/10">
+        <div id="scan-progress-header" class="mb-8">
+          <div class="flex items-center justify-between font-mono text-[11px] tracking-widest uppercase mb-3">
+            <span id="scan-step-label" class="text-gold font-semibold">STEP 01 / 08</span>
+            <span id="scan-pct-label" class="text-muted">13%</span>
+          </div>
+          <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+            <div id="scan-progress-bar" class="h-full bg-gradient-to-r from-goldDeep via-gold to-goldLight rounded-full transition-all duration-500" style="width: 12.5%;"></div>
+          </div>
+        </div>
+
+        <div id="scan-steps-wrap" class="min-h-[270px]">
+          <div data-scan-step="1" class="scan-step step-in space-y-5">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">1. Select your primary goal</h3>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+              <button type="button" onclick="pickScan('goal','muscle',this,true)" class="scan-option rounded-2xl p-5 text-left flex flex-col justify-between gap-3">
+                <div class="flex justify-between items-center"><span class="font-mono text-[10px] text-gold">HYPERTROPHY</span><span class="opt-dot w-4 h-4 rounded-full border border-white/25 flex items-center justify-center text-[9px] text-transparent">✓</span></div>
+                <div><p class="font-display font-bold text-white">Build Muscle</p><p class="text-xs text-muted mt-1">Controlled lean surplus.</p></div>
+              </button>
+              <button type="button" onclick="pickScan('goal','cut',this,true)" class="scan-option selected rounded-2xl p-5 text-left flex flex-col justify-between gap-3">
+                <div class="flex justify-between items-center"><span class="font-mono text-[10px] text-gold">FAT LOSS</span><span class="opt-dot w-4 h-4 rounded-full border border-white/25 flex items-center justify-center text-[9px] text-transparent">✓</span></div>
+                <div><p class="font-display font-bold text-white">Lean Cut</p><p class="text-xs text-muted mt-1">Deficit + protect strength.</p></div>
+              </button>
+              <button type="button" onclick="pickScan('goal','recomp',this,true)" class="scan-option rounded-2xl p-5 text-left flex flex-col justify-between gap-3">
+                <div class="flex justify-between items-center"><span class="font-mono text-[10px] text-gold">RECOMP</span><span class="opt-dot w-4 h-4 rounded-full border border-white/25 flex items-center justify-center text-[9px] text-transparent">✓</span></div>
+                <div><p class="font-display font-bold text-white">Body Recomp</p><p class="text-xs text-muted mt-1">Build &amp; lean out at maint.</p></div>
+              </button>
+            </div>
+          </div>
+
+          <div data-scan-step="2" class="scan-step hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">2. Current stats &amp; target</h3>
+              <div class="inline-flex rounded-xl bg-obsidian border border-white/10 p-1 self-start font-mono text-[11px]">
+                <button type="button" id="scan-unit-metric" onclick="setScanUnits('metric')" class="px-3 py-1.5 rounded-lg bg-gold text-obsidian font-bold transition-all">kg / cm</button>
+                <button type="button" id="scan-unit-imperial" onclick="setScanUnits('imperial')" class="px-3 py-1.5 rounded-lg text-muted hover:text-white transition-all">lb / ft</button>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div><label class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Age</label><input id="s-age" type="number" value="25" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
+              <div id="s-metric-h"><label class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Height (cm)</label><input id="s-height-cm" type="number" value="178" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
+              <div id="s-imperial-h" class="hidden"><label class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Height (ft/in)</label><div class="grid grid-cols-2 gap-2"><input id="s-height-ft" type="number" value="5" class="w-full px-3 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /><input id="s-height-in" type="number" value="10" class="w-full px-3 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div></div>
+              <div><label id="s-weight-lbl" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Weight (kg)</label><input id="s-weight" type="number" value="80" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
+              <div><label id="s-target-lbl" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Target (kg)</label><input id="s-target" type="number" value="74" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
+            </div>
+          </div>
+
+          <div data-scan-step="3" class="scan-step hidden space-y-5">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">3. Target timeline &amp; pace</h3>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+              <button type="button" onclick="pickScan('pace','aggressive',this,true)" class="scan-option rounded-2xl p-5 text-left"><span class="font-mono text-[10px] text-gold">8 WEEKS</span><p class="font-display font-bold text-white mt-2">Aggressive</p><p class="text-xs text-muted mt-1">Faster target window.</p></button>
+              <button type="button" onclick="pickScan('pace','sustainable',this,true)" class="scan-option selected rounded-2xl p-5 text-left"><span class="font-mono text-[10px] text-gold">12 WEEKS</span><p class="font-display font-bold text-white mt-2">Sustainable</p><p class="text-xs text-muted mt-1">Best muscle retention.</p></button>
+              <button type="button" onclick="pickScan('pace','mastery',this,true)" class="scan-option rounded-2xl p-5 text-left"><span class="font-mono text-[10px] text-gold">16–20 WEEKS</span><p class="font-display font-bold text-white mt-2">Long-Term</p><p class="text-xs text-muted mt-1">Low fatigue compounding.</p></button>
+            </div>
+          </div>
+
+          <div data-scan-step="4" class="scan-step hidden space-y-5">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">4. Training experience</h3>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+              <button type="button" onclick="pickScan('exp','beginner',this,true)" class="scan-option rounded-2xl p-5 text-left"><span class="font-mono text-[10px] text-gold">&lt; 1 YEAR</span><p class="font-display font-bold text-white mt-2">Beginner</p><p class="text-xs text-muted mt-1">Foundational lifts &amp; logs.</p></button>
+              <button type="button" onclick="pickScan('exp','intermediate',this,true)" class="scan-option selected rounded-2xl p-5 text-left"><span class="font-mono text-[10px] text-gold">1–3 YEARS</span><p class="font-display font-bold text-white mt-2">Intermediate</p><p class="text-xs text-muted mt-1">Volume &amp; double prog.</p></button>
+              <button type="button" onclick="pickScan('exp','advanced',this,true)" class="scan-option rounded-2xl p-5 text-left"><span class="font-mono text-[10px] text-gold">3+ YEARS</span><p class="font-display font-bold text-white mt-2">Advanced</p><p class="text-xs text-muted mt-1">Precision RIR &amp; deloads.</p></button>
+            </div>
+          </div>
+
+          <div data-scan-step="5" class="scan-step hidden space-y-5">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">5. Days per week &amp; session length</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+              <button type="button" onclick="pickScan('days',3,this,false)" class="scan-option rounded-2xl py-5 text-center"><p class="font-mono text-2xl font-bold text-white">3</p><p class="text-[11px] text-muted mt-1">Full Body</p></button>
+              <button type="button" onclick="pickScan('days',4,this,false)" class="scan-option selected rounded-2xl py-5 text-center"><p class="font-mono text-2xl font-bold text-white">4</p><p class="text-[11px] text-muted mt-1">Upper/Lower</p></button>
+              <button type="button" onclick="pickScan('days',5,this,false)" class="scan-option rounded-2xl py-5 text-center"><p class="font-mono text-2xl font-bold text-white">5</p><p class="text-[11px] text-muted mt-1">PPL + UL</p></button>
+              <button type="button" onclick="pickScan('days',6,this,false)" class="scan-option rounded-2xl py-5 text-center"><p class="font-mono text-2xl font-bold text-white">6</p><p class="text-[11px] text-muted mt-1">PPL</p></button>
+            </div>
+            <div class="grid grid-cols-3 gap-3 font-mono text-xs">
+              <button type="button" onclick="pickScan('session','45m',this,false)" class="scan-option rounded-xl py-3 text-center">45 min</button>
+              <button type="button" onclick="pickScan('session','60m',this,false)" class="scan-option selected rounded-xl py-3 text-center">60 min</button>
+              <button type="button" onclick="pickScan('session','75m+',this,false)" class="scan-option rounded-xl py-3 text-center">75+ min</button>
+            </div>
+          </div>
+
+          <div data-scan-step="6" class="scan-step hidden space-y-5">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">6. Equipment access</h3>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+              <button type="button" onclick="pickScan('equipment','commercial',this,true)" class="scan-option selected rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Commercial Gym</p><p class="text-xs text-muted mt-1">Full racks, cables &amp; machines.</p></button>
+              <button type="button" onclick="pickScan('equipment','home',this,true)" class="scan-option rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Home Gym</p><p class="text-xs text-muted mt-1">Barbell, bench &amp; rack basics.</p></button>
+              <button type="button" onclick="pickScan('equipment','minimal',this,true)" class="scan-option rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Minimal</p><p class="text-xs text-muted mt-1">Dumbbells / bodyweight.</p></button>
+            </div>
+          </div>
+
+          <div data-scan-step="7" class="scan-step hidden space-y-5">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">7. Biggest current bottleneck</h3>
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <button type="button" onclick="pickScan('bottleneck','plateaus',this,true)" class="scan-option selected rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Plateauing Lifts</p></button>
+              <button type="button" onclick="pickScan('bottleneck','diet',this,true)" class="scan-option rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Inconsistent Diet</p></button>
+              <button type="button" onclick="pickScan('bottleneck','recovery',this,true)" class="scan-option rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Low Recovery / Sleep</p></button>
+              <button type="button" onclick="pickScan('bottleneck','hopping',this,true)" class="scan-option rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Program Hopping</p></button>
+            </div>
+          </div>
+
+          <div data-scan-step="8" class="scan-step hidden space-y-5">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">8. Sleep &amp; daily recovery</h3>
+            <div class="p-6 rounded-2xl bg-obsidian border border-white/10 space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="font-mono text-xs uppercase text-muted">Average Sleep / Night</span>
+                <span id="s-sleep-val" class="font-mono text-lg font-bold text-gold">7.0 hrs</span>
+              </div>
+              <input id="s-sleep-slider" type="range" min="4.5" max="10" step="0.5" value="7" class="gold-slider w-full" oninput="document.getElementById('s-sleep-val').textContent = parseFloat(this.value).toFixed(1) + ' hrs'" />
+            </div>
+          </div>
+        </div>
+
+        <div id="scan-analyzing" class="hidden py-16 text-center space-y-5">
+          <div class="w-52 h-1 bg-white/10 rounded-full mx-auto overflow-hidden relative">
+            <div class="scan-bar absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-goldLight to-transparent"></div>
+          </div>
+          <p id="scan-status-line" class="font-mono text-xs sm:text-sm tracking-[0.18em] text-gold uppercase">Analyzing Telemetry...</p>
+          <p class="text-xs text-muted">Calculating caloric target, macro rings, weekly hard sets, and trajectory.</p>
+        </div>
+
+        <div id="scan-results" class="hidden step-in space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/10">
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.2em] text-gold uppercase">Scan Complete</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Results Dashboard</h3>
+            </div>
+            <button type="button" onclick="renderScanStep(1)" class="self-start px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-gray-200">↻ Retake Scan</button>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
+              <p class="font-mono text-[10px] uppercase text-muted">Target Calories</p>
+              <p id="r-cal-target" class="font-mono text-2xl font-bold text-white mt-1">2,100 kcal</p>
+              <p id="r-cal-delta" class="font-mono text-[11px] text-gold mt-1">Maint: 2,500 (-400)</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
+              <p class="font-mono text-[10px] uppercase text-muted">Daily Protein</p>
+              <p id="r-protein" class="font-mono text-2xl font-bold gold-text mt-1">160–192 g</p>
+              <p id="r-meals" class="font-mono text-[11px] text-muted mt-1">4 meals/day</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
+              <p class="font-mono text-[10px] uppercase text-muted">Split &amp; Hard Sets</p>
+              <p id="r-split" class="font-display text-xl font-bold text-white mt-1">Upper / Lower 4d</p>
+              <p id="r-vol" class="font-mono text-[11px] text-muted mt-1">12–16 sets/wk</p>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-obsidian border border-white/10">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-gold mb-4">Visual Macro Rings</p>
+              <div id="r-macro-rings" class="grid grid-cols-3 gap-3 text-center"></div>
+            </div>
+            <div class="p-5 rounded-2xl bg-obsidian border border-white/10">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-gold mb-4">Weekly Hard Sets / Muscle</p>
+              <div id="r-sets-chart" class="space-y-2.5 font-mono text-[11px]"></div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-obsidian border border-white/10">
+            <div class="flex justify-between mb-2">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Projected Physique Trajectory</span>
+              <span id="r-proj-label" class="font-mono text-[11px] text-muted">12 Weeks</span>
+            </div>
+            <div id="r-chart-box" class="w-full h-32"></div>
+          </div>
+
+          <ul id="r-actions" class="p-5 rounded-2xl bg-obsidian border border-white/10 space-y-2 text-sm text-gray-200"></ul>
+
+          <div class="space-y-3.5">
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-[#1C1C26] to-obsidian border border-gold/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="font-mono text-[10px] text-gold uppercase">Recommended Plan</span>
+                <h4 id="r-rec-name" class="font-display text-xl font-bold text-white mt-0.5">The Complete System Bundle — $28.99</h4>
+              </div>
+              <button type="button" onclick="addToCart(scanState.recId)" class="shrink-0 px-7 py-4 rounded-xl btn-gold font-display font-bold text-sm">
+                Add Recommended Plan to Cart
+              </button>
+            </div>
+
+            <!-- Special Offer on Bundle directly below Recommended Plan -->
+            <div id="r-bundle-offer" class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#231E0E] via-[#17161B] to-obsidian border border-gold/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+              <div class="space-y-1">
+                <div class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-goldLight">
+                  <span class="px-2 py-0.5 rounded bg-gold text-obsidian font-bold">SPECIAL OFFER</span>
+                  <span>SAVE $10.99 • BOTH BOOKS + CSV LOGBOOK</span>
+                </div>
+                <h4 class="font-display text-lg sm:text-xl font-bold text-white">
+                  Complete System Bundle — <span class="gold-text font-mono">$28.99</span>
+                  <span class="font-mono text-sm text-muted line-through ml-1.5">$39.99</span>
+                </h4>
+                <p class="text-xs text-gray-300">Unlock Book 1 + Book 2 + Editable Weekly Logbook in one instant download.</p>
+              </div>
+              <button type="button" onclick="addToCart('bundle')" class="shrink-0 px-6 py-3.5 rounded-xl bg-gold/15 hover:bg-gold hover:text-obsidian border border-gold text-gold font-display font-bold text-sm transition-all">
+                Claim Bundle Offer →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="scan-nav-footer" class="mt-8 pt-6 border-t border-white/[0.06] flex items-center justify-between">
+          <button id="scan-back-btn" type="button" onclick="scanPrev()" class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 font-mono text-[11px] text-gray-300 disabled:opacity-30">← Back</button>
+          <button id="scan-next-btn" type="button" onclick="scanNext()" class="px-7 py-3.5 rounded-xl btn-gold font-display font-bold text-sm">Continue →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE BENTO GRID: THE SIMPLIFIED SYSTEM -->
   <section id="system" class="py-20 sm:py-28 border-t border-white/[0.06]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="text-center max-w-2xl mx-auto mb-14">
@@ -343,7 +549,6 @@
       </div>
 
       <div class="grid md:grid-cols-12 gap-5">
-        <!-- Bento 1 (Wide) -->
         <div class="md:col-span-7 glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between font-mono text-[11px] text-gold mb-4">
@@ -360,7 +565,6 @@
           </div>
         </div>
 
-        <!-- Bento 2 -->
         <div class="md:col-span-5 glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between font-mono text-[11px] text-gold mb-4">
@@ -378,7 +582,6 @@
           </div>
         </div>
 
-        <!-- Bento 3 -->
         <div class="md:col-span-5 glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between font-mono text-[11px] text-gold mb-4">
@@ -395,7 +598,6 @@
           </div>
         </div>
 
-        <!-- Bento 4 (Wide) -->
         <div class="md:col-span-7 glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between font-mono text-[11px] text-gold mb-4">
@@ -415,7 +617,7 @@
     </div>
   </section>
 
-  <!-- 3. PLAYBOOKS & COMPLETE BUNDLE STOREFRONT -->
+  <!-- 4. PLAYBOOKS & COMPLETE BUNDLE STOREFRONT -->
   <section id="storefront" class="py-20 sm:py-28 border-t border-white/[0.06] bg-elevated/35 relative overflow-hidden">
     <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[620px] h-[360px] rounded-full bg-gold/[0.05] blur-[150px] pointer-events-none"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal relative z-10">
@@ -426,7 +628,6 @@
       </div>
 
       <div class="grid lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
-        <!-- Book 1: Training & Execution -->
         <div class="glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between font-mono text-[10px] tracking-widest mb-5">
@@ -445,7 +646,7 @@
           </div>
           <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
             <div class="flex items-baseline justify-between">
-              <span class="font-mono text-3xl font-bold text-white">$29</span>
+              <span class="font-mono text-3xl font-bold text-white">$19.99</span>
               <span class="font-mono text-[10px] text-muted uppercase">One-time payment</span>
             </div>
             <button type="button" onclick="addToCart('book1')" class="w-full py-3.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian border border-gold/40 text-white font-display font-bold text-sm transition-all">
@@ -457,10 +658,9 @@
           </div>
         </div>
 
-        <!-- Complete System Bundle (Featured) -->
         <div class="relative rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-[#1E1C14] via-[#141418] to-obsidian border-2 border-gold shadow-2xl flex flex-col justify-between lg:-translate-y-3">
           <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-obsidian font-mono text-[10px] font-bold uppercase tracking-[0.16em] shadow-lg">
-            Best Value • Save $13
+            Best Value • Save $10.99
           </div>
           <div>
             <div class="flex items-center justify-between font-mono text-[10px] tracking-widest mb-5 mt-1">
@@ -480,13 +680,13 @@
           <div class="mt-8 pt-6 border-t border-gold/25 space-y-3">
             <div class="flex items-baseline justify-between">
               <div class="flex items-baseline gap-2.5">
-                <span class="font-mono text-4xl font-bold gold-text">$45</span>
-                <span class="font-mono text-sm text-muted line-through">$58</span>
+                <span class="font-mono text-4xl font-bold gold-text">$28.99</span>
+                <span class="font-mono text-sm text-muted line-through">$39.99</span>
               </div>
               <span class="font-mono text-[10px] text-gold uppercase">Instant access</span>
             </div>
             <button type="button" onclick="addToCart('bundle')" class="w-full py-4 rounded-xl btn-gold font-display font-bold text-sm tracking-wide">
-              Add Bundle to Cart — $45
+              Add Bundle to Cart — $28.99
             </button>
             <button type="button" onclick="openPreview('bundle')" class="w-full py-2.5 rounded-xl font-mono text-[11px] uppercase tracking-wider text-gold/90 hover:text-goldLight transition-colors">
               View Bundle Contents →
@@ -494,7 +694,6 @@
           </div>
         </div>
 
-        <!-- Book 2: Fuel & Recovery -->
         <div class="glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between font-mono text-[10px] tracking-widest mb-5">
@@ -513,7 +712,7 @@
           </div>
           <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
             <div class="flex items-baseline justify-between">
-              <span class="font-mono text-3xl font-bold text-white">$29</span>
+              <span class="font-mono text-3xl font-bold text-white">$19.99</span>
               <span class="font-mono text-[10px] text-muted uppercase">One-time payment</span>
             </div>
             <button type="button" onclick="addToCart('book2')" class="w-full py-3.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian border border-gold/40 text-white font-display font-bold text-sm transition-all">
@@ -528,7 +727,7 @@
     </div>
   </section>
 
-  <!-- 4. LIVE INTERACTIVE LOGBOOK SANDBOX -->
+  <!-- 5. LIVE INTERACTIVE LOGBOOK SANDBOX -->
   <section id="logbook" class="py-20 sm:py-28 border-t border-white/[0.06] bg-elevated/35">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="text-center max-w-2xl mx-auto mb-12">
@@ -565,7 +764,6 @@
           </button>
         </div>
 
-        <!-- Live Recommendation Banner -->
         <div id="log-rec-banner" class="p-4 rounded-2xl bg-obsidian border border-gold/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <span class="w-2 h-2 rounded-full bg-gold status-pulse"></span>
@@ -574,7 +772,6 @@
           <span id="log-vol-stat" class="font-mono text-xs font-bold text-gold">Session Volume: 0 kg</span>
         </div>
 
-        <!-- Session Volume Progress Bar -->
         <div>
           <div class="flex justify-between font-mono text-[10px] uppercase tracking-wider text-muted mb-2">
             <span>Session Volume Target (4,000 kg)</span>
@@ -585,7 +782,6 @@
           </div>
         </div>
 
-        <!-- Logged Sets Table -->
         <div class="overflow-x-auto">
           <table class="w-full text-left font-mono text-xs">
             <thead>
@@ -606,490 +802,7 @@
     </div>
   </section>
 
-  <!-- 5. UPGRADED 8-STEP PHYSIQUE SCAN & RESULTS DASHBOARD -->
-  <section id="scan" class="py-20 sm:py-28 border-t border-white/[0.06]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Diagnostic Telemetry</span>
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">8-Step Physique Scan</h2>
-        <p class="text-muted text-sm sm:text-base mt-3">Generate your personalized calories, SVG macro rings, weekly hard-set bar chart, and projected trajectory curve.</p>
-      </div>
-
-      <div class="glass-panel rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/10">
-        <div id="scan-progress-header" class="mb-8">
-          <div class="flex items-center justify-between font-mono text-[11px] tracking-widest uppercase mb-3">
-            <span id="scan-step-label" class="text-gold font-semibold">STEP 01 / 08</span>
-            <span id="scan-pct-label" class="text-muted">13%</span>
-          </div>
-          <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-            <div id="scan-progress-bar" class="h-full bg-gradient-to-r from-goldDeep via-gold to-goldLight rounded-full transition-all duration-500" style="width: 12.5%;"></div>
-          </div>
-        </div>
-
-        <div id="scan-steps-wrap" class="min-h-[270px]">
-          <!-- Step 1: Primary Goal -->
-          <div data-scan-step="1" class="scan-step step-in space-y-5">
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">1. Select your primary goal</h3>
-            <div class="grid sm:grid-cols-3 gap-3.5">
-              <button type="button" onclick="pickScan('goal','muscle',this,true)" class="scan-option rounded-2xl p-5 text-left flex flex-col justify-between gap-3">
-                <div class="flex justify-between items-center"><span class="font-mono text-[10px] text-gold">HYPERTROPHY</span><span class="opt-dot w-4 h-4 rounded-full border border-white/25 flex items-center justify-center text-[9px] text-transparent">✓</span></div>
-                <div><p class="font-display font-bold text-white">Build Muscle</p><p class="text-xs text-muted mt-1">Controlled lean surplus.</p></div>
-              </button>
-              <button type="button" onclick="pickScan('goal','cut',this,true)" class="scan-option selected rounded-2xl p-5 text-left flex flex-col justify-between gap-3">
-                <div class="flex justify-between items-center"><span class="font-mono text-[10px] text-gold">FAT LOSS</span><span class="opt-dot w-4 h-4 rounded-full border border-white/25 flex items-center justify-center text-[9px] text-transparent">✓</span></div>
-                <div><p class="font-display font-bold text-white">Lean Cut</p><p class="text-xs text-muted mt-1">Deficit + protect strength.</p></div>
-              </button>
-              <button type="button" onclick="pickScan('goal','recomp',this,true)" class="scan-option rounded-2xl p-5 text-left flex flex-col justify-between gap-3">
-                <div class="flex justify-between items-center"><span class="font-mono text-[10px] text-gold">RECOMP</span><span class="opt-dot w-4 h-4 rounded-full border border-white/25 flex items-center justify-center text-[9px] text-transparent">✓</span></div>
-                <div><p class="font-display font-bold text-white">Body Recomp</p><p class="text-xs text-muted mt-1">Build &amp; lean out at maint.</p></div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Step 2: Current Stats -->
-          <div data-scan-step="2" class="scan-step hidden space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">2. Current stats &amp; target</h3>
-              <div class="inline-flex rounded-xl bg-obsidian border border-white/10 p-1 self-start font-mono text-[11px]">
-                <button type="button" id="scan-unit-metric" onclick="setScanUnits('metric')" class="px-3 py-1.5 rounded-lg bg-gold text-obsidian font-bold transition-all">kg / cm</button>
-                <button type="button" id="scan-unit-imperial" onclick="setScanUnits('imperial')" class="px-3 py-1.5 rounded-lg text-muted hover:text-white transition-all">lb / ft</button>
-              </div>
-            </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div><label class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Age</label><input id="s-age" type="number" value="25" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
-              <div id="s-metric-h"><label class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Height (cm)</label><input id="s-height-cm" type="number" value="178" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
-              <div id="s-imperial-h" class="hidden"><label class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Height (ft/in)</label><div class="grid grid-cols-2 gap-2"><input id="s-height-ft" type="number" value="5" class="w-full px-3 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /><input id="s-height-in" type="number" value="10" class="w-full px-3 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div></div>
-              <div><label id="s-weight-lbl" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Weight (kg)</label><input id="s-weight" type="number" value="80" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
-              <div><label id="s-target-lbl" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Target (kg)</label><input id="s-target" type="number" value="74" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
-            </div>
-          </div>
-
-          <!-- Step 3: Timeline / Pace -->
-          <div data-scan-step="3" class="scan-step hidden space-y-5">
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">3. Target timeline &amp; pace</h3>
-            <div class="grid sm:grid-cols-3 gap-3.5">
-              <button type="button" onclick="pickScan('pace','aggressive',this,true)" class="scan-option rounded-2xl p-5 text-left"><span class="font-mono text-[10px] text-gold">8 WEEKS</span><p class="font-display font-bold text-white mt-2">Aggressive</p><p class="text-xs text-muted mt-1">Faster target window.</p></button>
-              <button type="button" onclick="pickScan('pace','sustainable',this,true)" class="scan-option selected rounded-2xl p-5 text-left"><span class="font-mono text-[10px] text-gold">12 WEEKS</span><p class="font-display font-bold text-white mt-2">Sustainable</p><p class="text-xs text-muted mt-1">Best muscle retention.</p></button>
-              <button type="button" onclick="pickScan('pace','mastery',this,true)" class="scan-option rounded-2xl p-5 text-left"><span class="font-mono text-[10px] text-gold">16–20 WEEKS</span><p class="font-display font-bold text-white mt-2">Long-Term</p><p class="text-xs text-muted mt-1">Low fatigue compounding.</p></button>
-            </div>
-          </div>
-
-          <!-- Step 4: Experience -->
-          <div data-scan-step="4" class="scan-step hidden space-y-5">
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">4. Training experience</h3>
-            <div class="grid sm:grid-cols-3 gap-3.5">
-              <button type="button" onclick="pickScan('exp','beginner',this,true)" class="scan-option rounded-2xl p-5 text-left"><span class="font-mono text-[10px] text-gold">&lt; 1 YEAR</span><p class="font-display font-bold text-white mt-2">Beginner</p><p class="text-xs text-muted mt-1">Foundational lifts &amp; logs.</p></button>
-              <button type="button" onclick="pickScan('exp','intermediate',this,true)" class="scan-option selected rounded-2xl p-5 text-left"><span class="font-mono text-[10px] text-gold">1–3 YEARS</span><p class="font-display font-bold text-white mt-2">Intermediate</p><p class="text-xs text-muted mt-1">Volume &amp; double prog.</p></button>
-              <button type="button" onclick="pickScan('exp','advanced',this,true)" class="scan-option rounded-2xl p-5 text-left"><span class="font-mono text-[10px] text-gold">3+ YEARS</span><p class="font-display font-bold text-white mt-2">Advanced</p><p class="text-xs text-muted mt-1">Precision RIR &amp; deloads.</p></button>
-            </div>
-          </div>
-
-          <!-- Step 5: Days & Session Length -->
-          <div data-scan-step="5" class="scan-step hidden space-y-5">
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">5. Days per week &amp; session length</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-              <button type="button" onclick="pickScan('days',3,this,false)" class="scan-option rounded-2xl py-5 text-center"><p class="font-mono text-2xl font-bold text-white">3</p><p class="text-[11px] text-muted mt-1">Full Body</p></button>
-              <button type="button" onclick="pickScan('days',4,this,false)" class="scan-option selected rounded-2xl py-5 text-center"><p class="font-mono text-2xl font-bold text-white">4</p><p class="text-[11px] text-muted mt-1">Upper/Lower</p></button>
-              <button type="button" onclick="pickScan('days',5,this,false)" class="scan-option rounded-2xl py-5 text-center"><p class="font-mono text-2xl font-bold text-white">5</p><p class="text-[11px] text-muted mt-1">PPL + UL</p></button>
-              <button type="button" onclick="pickScan('days',6,this,false)" class="scan-option rounded-2xl py-5 text-center"><p class="font-mono text-2xl font-bold text-white">6</p><p class="text-[11px] text-muted mt-1">PPL</p></button>
-            </div>
-            <div class="grid grid-cols-3 gap-3 font-mono text-xs">
-              <button type="button" onclick="pickScan('session','45m',this,false)" class="scan-option rounded-xl py-3 text-center">45 min</button>
-              <button type="button" onclick="pickScan('session','60m',this,false)" class="scan-option selected rounded-xl py-3 text-center">60 min</button>
-              <button type="button" onclick="pickScan('session','75m+',this,false)" class="scan-option rounded-xl py-3 text-center">75+ min</button>
-            </div>
-          </div>
-
-          <!-- Step 6: Equipment -->
-          <div data-scan-step="6" class="scan-step hidden space-y-5">
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">6. Equipment access</h3>
-            <div class="grid sm:grid-cols-3 gap-3.5">
-              <button type="button" onclick="pickScan('equipment','commercial',this,true)" class="scan-option selected rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Commercial Gym</p><p class="text-xs text-muted mt-1">Full racks, cables &amp; machines.</p></button>
-              <button type="button" onclick="pickScan('equipment','home',this,true)" class="scan-option rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Home Gym</p><p class="text-xs text-muted mt-1">Barbell, bench &amp; rack basics.</p></button>
-              <button type="button" onclick="pickScan('equipment','minimal',this,true)" class="scan-option rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Minimal</p><p class="text-xs text-muted mt-1">Dumbbells / bodyweight.</p></button>
-            </div>
-          </div>
-
-          <!-- Step 7: Bottleneck -->
-          <div data-scan-step="7" class="scan-step hidden space-y-5">
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">7. Biggest current bottleneck</h3>
-            <div class="grid sm:grid-cols-2 gap-3.5">
-              <button type="button" onclick="pickScan('bottleneck','plateaus',this,true)" class="scan-option selected rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Plateauing Lifts</p></button>
-              <button type="button" onclick="pickScan('bottleneck','diet',this,true)" class="scan-option rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Inconsistent Diet</p></button>
-              <button type="button" onclick="pickScan('bottleneck','recovery',this,true)" class="scan-option rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Low Recovery / Sleep</p></button>
-              <button type="button" onclick="pickScan('bottleneck','hopping',this,true)" class="scan-option rounded-2xl p-5 text-left"><p class="font-display font-bold text-white">Program Hopping</p></button>
-            </div>
-          </div>
-
-          <!-- Step 8: Sleep & Recovery -->
-          <div data-scan-step="8" class="scan-step hidden space-y-5">
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">8. Sleep &amp; daily recovery</h3>
-            <div class="p-6 rounded-2xl bg-obsidian border border-white/10 space-y-4">
-              <div class="flex justify-between items-center">
-                <span class="font-mono text-xs uppercase text-muted">Average Sleep / Night</span>
-                <span id="s-sleep-val" class="font-mono text-lg font-bold text-gold">7.0 hrs</span>
-              </div>
-              <input id="s-sleep-slider" type="range" min="4.5" max="10" step="0.5" value="7" class="gold-slider w-full" oninput="document.getElementById('s-sleep-val').textContent = parseFloat(this.value).toFixed(1) + ' hrs'" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Analyzing Screen -->
-        <div id="scan-analyzing" class="hidden py-16 text-center space-y-5">
-          <div class="w-52 h-1 bg-white/10 rounded-full mx-auto overflow-hidden relative">
-            <div class="scan-bar absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-goldLight to-transparent"></div>
-          </div>
-          <p id="scan-status-line" class="font-mono text-xs sm:text-sm tracking-[0.18em] text-gold uppercase">Analyzing Telemetry...</p>
-          <p class="text-xs text-muted">Calculating caloric target, macro rings, weekly hard sets, and trajectory.</p>
-        </div>
-
-        <!-- Results Dashboard -->
-        <div id="scan-results" class="hidden step-in space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/10">
-            <div>
-              <span class="font-mono text-[10px] tracking-[0.2em] text-gold uppercase">Scan Complete</span>
-              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Results Dashboard</h3>
-            </div>
-            <button type="button" onclick="renderScanStep(1)" class="self-start px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-gray-200">↻ Retake Scan</button>
-          </div>
-
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
-              <p class="font-mono text-[10px] uppercase text-muted">Target Calories</p>
-              <p id="r-cal-target" class="font-mono text-2xl font-bold text-white mt-1">2,100 kcal</p>
-              <p id="r-cal-delta" class="font-mono text-[11px] text-gold mt-1">Maint: 2,500 (-400)</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
-              <p class="font-mono text-[10px] uppercase text-muted">Daily Protein</p>
-              <p id="r-protein" class="font-mono text-2xl font-bold gold-text mt-1">160–192 g</p>
-              <p id="r-meals" class="font-mono text-[11px] text-muted mt-1">4 meals/day</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
-              <p class="font-mono text-[10px] uppercase text-muted">Split &amp; Hard Sets</p>
-              <p id="r-split" class="font-display text-xl font-bold text-white mt-1">Upper / Lower 4d</p>
-              <p id="r-vol" class="font-mono text-[11px] text-muted mt-1">12–16 sets/wk</p>
-            </div>
-          </div>
-
-          <!-- SVG Macro Rings + Hard Sets Bar Chart -->
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="p-5 rounded-2xl bg-obsidian border border-white/10">
-              <p class="font-mono text-[10px] uppercase tracking-widest text-gold mb-4">Visual Macro Rings</p>
-              <div id="r-macro-rings" class="grid grid-cols-3 gap-3 text-center"></div>
-            </div>
-            <div class="p-5 rounded-2xl bg-obsidian border border-white/10">
-              <p class="font-mono text-[10px] uppercase tracking-widest text-gold mb-4">Weekly Hard Sets / Muscle</p>
-              <div id="r-sets-chart" class="space-y-2.5 font-mono text-[11px]"></div>
-            </div>
-          </div>
-
-          <!-- Trajectory SVG Curve -->
-          <div class="p-5 rounded-2xl bg-obsidian border border-white/10">
-            <div class="flex justify-between mb-2">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Projected Physique Trajectory</span>
-              <span id="r-proj-label" class="font-mono text-[11px] text-muted">12 Weeks</span>
-            </div>
-            <div id="r-chart-box" class="w-full h-32"></div>
-          </div>
-
-          <ul id="r-actions" class="p-5 rounded-2xl bg-obsidian border border-white/10 space-y-2 text-sm text-gray-200"></ul>
-
-          <div class="p-6 rounded-2xl bg-gradient-to-br from-[#1C1C26] to-obsidian border border-gold/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span class="font-mono text-[10px] text-gold uppercase">Recommended Plan</span>
-              <h4 id="r-rec-name" class="font-display text-xl font-bold text-white mt-0.5">The Complete System Bundle — $45</h4>
-            </div>
-            <button type="button" onclick="addToCart(scanState.recId)" class="shrink-0 px-7 py-4 rounded-xl btn-gold font-display font-bold text-sm">
-              Add Recommended Plan to Cart
-            </button>
-          </div>
-        </div>
-
-        <div id="scan-nav-footer" class="mt-8 pt-6 border-t border-white/[0.06] flex items-center justify-between">
-          <button id="scan-back-btn" type="button" onclick="scanPrev()" class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 font-mono text-[11px] text-gray-300 disabled:opacity-30">← Back</button>
-          <button id="scan-next-btn" type="button" onclick="scanNext()" class="px-7 py-3.5 rounded-xl btn-gold font-display font-bold text-sm">Continue →</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. IRON AI BRAIN (POWERED BY GEMINI API) -->
-  <section id="ai-brain" class="py-20 sm:py-28 border-t border-white/[0.06] bg-obsidian relative overflow-hidden">
-    <div class="absolute top-1/3 right-0 w-[520px] h-[520px] rounded-full bg-gold/[0.05] blur-[150px] pointer-events-none"></div>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal relative z-10">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-elevated/90 border border-gold/30 text-gold font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] mb-4">
-          <span class="w-1.5 h-1.5 rounded-full bg-gold status-pulse"></span>
-          Neural Coaching Engine • Gemini API
-        </div>
-        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white">IRON AI <span class="gold-text">BRAIN</span></h2>
-        <p class="text-muted text-sm sm:text-base mt-3">Real-time diagnostic intelligence calibrated for both men and women. Analyze your physiology, training split, volume, nutrition, and recovery—then chat directly with your AI coach.</p>
-      </div>
-
-      <div class="glass-panel rounded-3xl border border-gold/25 overflow-hidden shadow-2xl">
-        <!-- Terminal Header Bar -->
-        <div class="px-6 py-4 bg-elevated/90 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-gold/80"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-white/10"></span>
-            </div>
-            <span class="font-mono text-[11px] tracking-widest text-gray-300 uppercase">iron-ai://diagnostic-terminal</span>
-          </div>
-          <button type="button" onclick="pullFromScanToAI()" class="self-start sm:self-auto px-3.5 py-2 rounded-lg bg-gold/10 hover:bg-gold/20 border border-gold/35 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-gold transition-colors">
-            ↓ Pull from 8-Step Physique Scan
-          </button>
-        </div>
-
-        <div class="grid lg:grid-cols-12">
-          <!-- Left Column: Profile Inputs -->
-          <div class="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-white/10 bg-obsidian/55 space-y-5">
-            <!-- Sex Selector -->
-            <div>
-              <label class="block font-mono text-[10px] uppercase tracking-widest text-gold mb-2">Biological Context</label>
-              <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" id="ai-sex-man" onclick="setAISex('man')" class="py-3 rounded-xl font-display font-bold text-sm border transition-all bg-gold text-obsidian border-gold">Man</button>
-                <button type="button" id="ai-sex-woman" onclick="setAISex('woman')" class="py-3 rounded-xl font-display font-bold text-sm border transition-all bg-elevated text-gray-300 border-white/10 hover:border-gold/40">Woman</button>
-              </div>
-            </div>
-
-            <!-- Age / Height / Weight -->
-            <div class="grid grid-cols-3 gap-3">
-              <div>
-                <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Age</label>
-                <input id="ai-age" type="number" value="25" min="14" max="85" class="w-full px-3 py-2.5 rounded-xl bg-elevated border border-white/15 focus:border-gold font-mono text-sm text-white font-semibold focus:outline-none" />
-              </div>
-              <div>
-                <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Height (cm)</label>
-                <input id="ai-height" type="number" value="178" min="120" max="230" class="w-full px-3 py-2.5 rounded-xl bg-elevated border border-white/15 focus:border-gold font-mono text-sm text-white font-semibold focus:outline-none" />
-              </div>
-              <div>
-                <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Weight (kg)</label>
-                <input id="ai-weight" type="number" value="80" min="35" max="200" class="w-full px-3 py-2.5 rounded-xl bg-elevated border border-white/15 focus:border-gold font-mono text-sm text-white font-semibold focus:outline-none" />
-              </div>
-            </div>
-
-            <!-- Goal & Experience -->
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Target Goal</label>
-                <select id="ai-goal" class="w-full px-3 py-2.5 rounded-xl bg-elevated border border-white/15 focus:border-gold text-xs sm:text-sm text-white font-semibold focus:outline-none">
-                  <option value="Fat Loss">Fat Loss</option>
-                  <option value="Lean Bulk">Lean Bulk</option>
-                  <option value="Recomp" selected>Recomp</option>
-                  <option value="Strength">Strength</option>
-                </select>
-              </div>
-              <div>
-                <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Experience</label>
-                <select id="ai-exp" class="w-full px-3 py-2.5 rounded-xl bg-elevated border border-white/15 focus:border-gold text-xs sm:text-sm text-white font-semibold focus:outline-none">
-                  <option value="Beginner">Beginner</option>
-                  <option value="Intermediate" selected>Intermediate</option>
-                  <option value="Advanced">Advanced</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Training Days & Bottleneck -->
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Days / Week</label>
-                <select id="ai-days" class="w-full px-3 py-2.5 rounded-xl bg-elevated border border-white/15 focus:border-gold font-mono text-xs sm:text-sm text-white font-semibold focus:outline-none">
-                  <option value="3">3 Days</option>
-                  <option value="4" selected>4 Days</option>
-                  <option value="5">5 Days</option>
-                  <option value="6">6 Days</option>
-                </select>
-              </div>
-              <div>
-                <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Biggest Bottleneck</label>
-                <select id="ai-bottleneck" class="w-full px-3 py-2.5 rounded-xl bg-elevated border border-white/15 focus:border-gold text-xs sm:text-sm text-white font-semibold focus:outline-none">
-                  <option value="Plateauing Lifts">Plateauing Lifts</option>
-                  <option value="Inconsistent Diet">Inconsistent Diet</option>
-                  <option value="Low Recovery / Sleep">Low Recovery / Sleep</option>
-                  <option value="Program Hopping">Program Hopping</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Free-text Notes -->
-            <div>
-              <label class="block font-mono text-[10px] uppercase tracking-wider text-muted mb-1.5">Describe your routine, injuries, or diet (Optional)</label>
-              <textarea id="ai-notes" rows="3" placeholder="e.g., Training 6am fasted, mild right-knee discomfort on deep squats, eating 3 meals/day..." class="w-full px-3.5 py-3 rounded-xl bg-elevated border border-white/15 focus:border-gold text-xs sm:text-sm text-white placeholder:text-muted/60 focus:outline-none resize-none"></textarea>
-            </div>
-
-            <button id="ai-run-btn" type="button" onclick="runAIBrainAnalysis()" class="w-full py-4 rounded-xl btn-gold font-display font-bold text-sm tracking-wide flex items-center justify-center gap-2">
-              <span>Run AI Analysis</span>
-              <span class="font-mono">→</span>
-            </button>
-
-            <p class="text-[10px] font-mono text-muted/80 leading-relaxed">
-              Disclaimer: AI outputs are for educational and informational purposes only and do not constitute medical, diagnostic, or clinical nutrition advice.
-            </p>
-          </div>
-
-          <!-- Right Column: Structured Diagnostic Output + Coach Chat -->
-          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-[#0C0C10]">
-            <!-- Empty / Ready State -->
-            <div id="ai-empty-state" class="my-auto py-12 text-center space-y-4">
-              <div class="w-16 h-16 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center mx-auto">
-                <svg class="w-8 h-8 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v1a3 3 0 0 1-2 2.83V16a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4v-2.17A3 3 0 0 1 5 11v-1a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z"/>
-                  <path d="M9 12h6M12 9v6"/>
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-bold text-white">Awaiting Subject Telemetry</h3>
-              <p class="text-sm text-muted max-w-md mx-auto">Select <strong>Man</strong> or <strong>Woman</strong>, enter your profile stats (or pull directly from your 8-Step Physique Scan), and run the Gemini-powered analysis.</p>
-            </div>
-
-            <!-- Loading State -->
-            <div id="ai-loading-state" class="hidden my-auto py-16 text-center space-y-5">
-              <div class="w-56 h-1 bg-white/10 rounded-full mx-auto overflow-hidden relative">
-                <div class="scan-bar absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-goldLight to-transparent"></div>
-              </div>
-              <p class="font-mono text-xs tracking-[0.18em] text-gold uppercase">IRON AI BRAIN Analyzing Profile...</p>
-              <p class="text-xs text-muted">Synthesizing physiology, caloric targets, volume/RIR, and 14-day execution plan.</p>
-            </div>
-
-            <!-- Structured Analysis Result -->
-            <div id="ai-result-state" class="hidden space-y-5 step-in">
-              <div id="ai-error-banner" class="hidden p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 font-mono text-xs text-red-300"></div>
-
-              <!-- 1. Diagnostic Summary -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-elevated border border-white/10">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-gold">01 / Diagnostic Summary</span>
-                  <span id="ai-out-context" class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-gold uppercase">Man • Recomp</span>
-                </div>
-                <p id="ai-out-summary" class="text-sm text-gray-200 leading-relaxed"></p>
-              </div>
-
-              <!-- 2. Estimated Daily Targets -->
-              <div class="grid sm:grid-cols-3 gap-3">
-                <div class="p-4 rounded-2xl bg-obsidian border border-gold/25">
-                  <p class="font-mono text-[10px] uppercase text-muted">Calories / Day</p>
-                  <p id="ai-out-cals" class="font-mono text-base sm:text-lg font-bold text-white mt-1"></p>
-                </div>
-                <div class="p-4 rounded-2xl bg-obsidian border border-gold/25">
-                  <p class="font-mono text-[10px] uppercase text-muted">Protein / Day</p>
-                  <p id="ai-out-protein" class="font-mono text-base sm:text-lg font-bold gold-text mt-1"></p>
-                </div>
-                <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
-                  <p class="font-mono text-[10px] uppercase text-muted">Sleep / Recovery</p>
-                  <p id="ai-out-recovery" class="font-mono text-xs sm:text-sm font-semibold text-gray-200 mt-1 leading-snug"></p>
-                </div>
-              </div>
-
-              <!-- 3. Training Split & Volume / RIR -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-elevated border border-white/10 space-y-1.5">
-                <span class="font-mono text-[10px] uppercase tracking-widest text-gold">03 / Split, Hard Sets &amp; RIR</span>
-                <p id="ai-out-split" class="font-display text-lg font-bold text-white"></p>
-                <p id="ai-out-volume" class="text-xs sm:text-sm text-muted leading-relaxed"></p>
-              </div>
-
-              <!-- 4. 3 Immediate Action Steps (14 Days) -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-elevated border border-white/10">
-                <span class="font-mono text-[10px] uppercase tracking-widest text-gold block mb-3">04 / Next 14 Days Action Plan</span>
-                <ul id="ai-out-actions" class="space-y-2 text-sm text-gray-200"></ul>
-              </div>
-
-              <!-- 5. Recommended Playbook CTA -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#1C1C26] to-obsidian border border-gold/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-gold">05 / Recommended Playbook</span>
-                  <h4 id="ai-out-playbook-title" class="font-display text-lg font-bold text-white mt-0.5">Complete System Bundle — $45</h4>
-                  <p id="ai-out-playbook-reason" class="text-xs text-muted mt-1"></p>
-                </div>
-                <button id="ai-out-cart-btn" type="button" onclick="addRecommendedAIPlaybook()" class="shrink-0 px-6 py-3 rounded-xl btn-gold font-display font-bold text-xs sm:text-sm">
-                  Add to Cart
-                </button>
-              </div>
-
-              <!-- 5B. Generate Personalized 1-Page Cheat Sheet CTA -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-obsidian border border-gold/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Built For You Only</span>
-                  <p class="font-display font-bold text-white text-sm sm:text-base mt-0.5">Personal 1-Page Cheat Sheet</p>
-                  <p class="text-xs text-muted mt-0.5">Save or print your exact calories, protein/macros, split, volume, RIR, and 14-day plan.</p>
-                </div>
-                <button type="button" onclick="openPersonalCheatSheet()" class="shrink-0 px-5 py-3 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/50 text-gold font-display font-bold text-xs sm:text-sm transition-all">
-                  Generate My Custom 1-Page Cheat Sheet
-                </button>
-              </div>
-
-              <!-- 6. Follow-up AI Coach Chat -->
-              <div class="pt-4 border-t border-white/10 space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-gold">AI Coach Follow-Up Chat</span>
-                  <span class="font-mono text-[10px] text-muted">Context-Locked</span>
-                </div>
-                <div id="ai-chat-history" class="max-h-48 overflow-y-auto space-y-2.5 pr-1 no-scrollbar"></div>
-                <form id="ai-chat-form" class="flex gap-2">
-                  <input id="ai-chat-input" type="text" placeholder="Ask e.g. 'How do I adjust protein on rest days?' or 'Knee-friendly squat swap?'" class="flex-1 px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-xs sm:text-sm text-white placeholder:text-muted/60 focus:outline-none" />
-                  <button id="ai-chat-send" type="submit" class="px-5 py-3 rounded-xl bg-gold hover:bg-goldLight text-obsidian font-display font-bold text-xs sm:text-sm shrink-0 transition-colors">
-                    Send
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. STANDALONE REAL-TIME CALCULATOR -->
-  <section id="calculator" class="hidden py-20 sm:py-28 border-t border-white/[0.06]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Real-Time Calculator</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Protein &amp; Weekly Volume</h2>
-      </div>
-      <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-white/10 grid lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-6 space-y-6">
-          <div>
-            <div class="flex justify-between mb-2">
-              <span class="font-mono text-[11px] uppercase text-muted">Bodyweight</span>
-              <span id="c-weight-display" class="font-mono text-lg font-bold text-gold">80 kg</span>
-            </div>
-            <input id="c-weight-slider" type="range" min="40" max="150" step="1" value="80" class="gold-slider w-full" oninput="updateLiveCalc()" />
-          </div>
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="c-goal" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Primary Goal</label>
-              <select id="c-goal" onchange="updateLiveCalc()" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-white font-semibold focus:outline-none">
-                <option value="cut">Fat Loss (Cut)</option>
-                <option value="muscle" selected>Lean Gain / Recomp</option>
-              </select>
-            </div>
-            <div>
-              <label for="c-exp" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Experience</label>
-              <select id="c-exp" onchange="updateLiveCalc()" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-white font-semibold focus:outline-none">
-                <option value="beginner">Beginner</option>
-                <option value="intermediate" selected>Intermediate</option>
-                <option value="advanced">Advanced</option>
-              </select>
-            </div>
-          </div>
-        </div>
-        <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
-          <div class="p-6 rounded-2xl bg-obsidian border border-gold/30 text-center">
-            <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Daily Protein Range</p>
-            <p id="c-protein-out" class="font-mono text-3xl font-bold gold-text mt-2">128–176 g</p>
-            <p class="font-mono text-[10px] text-muted mt-1">Split across 3–5 meals</p>
-          </div>
-          <div class="p-6 rounded-2xl bg-obsidian border border-white/10 text-center">
-            <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Weekly Hard Sets</p>
-            <p id="c-sets-out" class="font-mono text-3xl font-bold text-white mt-2">12–16</p>
-            <p class="font-mono text-[10px] text-gold mt-1">Per muscle • 0–3 RIR</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. FAQ & FOOTER -->
+  <!-- 6. FAQ & FOOTER -->
   <section id="faq" class="py-20 border-t border-white/10">
     <div class="max-w-3xl mx-auto px-4">
       <h2 class="font-display font-bold text-3xl text-center mb-8">Questions</h2>
@@ -1103,7 +816,7 @@
       </div>
       <div class="accordion-item border-b border-white/10">
         <button type="button" class="accordion-trigger w-full flex justify-between gap-4 py-4 text-left text-white">What is in the Complete Bundle?<span class="accordion-plus text-gold">+</span></button>
-        <div class="accordion-body"><p class="pb-4 text-muted">Both playbooks as PDFs plus an editable weekly logbook (CSV).</p></div>
+        <div class="accordion-body"><p class="pb-4 text-muted">Both playbooks as PDFs plus an editable weekly logbook (CSV) for $28.99.</p></div>
       </div>
       <div class="accordion-item border-b border-white/10">
         <button type="button" class="accordion-trigger w-full flex justify-between gap-4 py-4 text-left text-white">Is this medical advice?<span class="accordion-plus text-gold">+</span></button>
@@ -1115,8 +828,8 @@
   <footer class="border-t border-white/10 py-10 px-4 text-sm text-muted">
     <div class="max-w-3xl mx-auto space-y-3">
       <p class="font-display font-bold text-white">Iron Simplified</p>
-      <p>Contact: [your email]</p>
-      <details><summary class="cursor-pointer">Privacy</summary><p class="mt-2">What you enter in the AI coach (such as age, sex, height, weight and notes) is sent to Google’s Gemini API to generate a reply.</p></details>
+      <p>Contact: <a href="mailto:iron.simplified1@gmail.com" class="text-gold hover:underline">iron.simplified1@gmail.com</a></p>
+      <details><summary class="cursor-pointer">Privacy</summary><p class="mt-2">Your Physique Scan and Logbook inputs stay in your browser session; no AI chat data is transmitted.</p></details>
       <details><summary class="cursor-pointer">Refunds</summary><p class="mt-2">[Write your refund policy here]</p></details>
     </div>
   </footer>
@@ -1137,24 +850,17 @@
     <div class="w-full max-w-2xl glass-panel border border-gold/45 rounded-3xl p-6 sm:p-8 relative shadow-2xl my-auto">
       <button type="button" onclick="closeCheatSheetModal()" class="no-print absolute top-4 right-4 p-2 text-muted hover:text-white">✕</button>
 
-      <!-- Gate State -->
       <div id="cs-gate" class="space-y-5">
         <div>
           <span class="font-mono text-[10px] text-gold uppercase tracking-widest">Personalized • Built For You Only</span>
           <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Unlock Your Custom 1-Page Cheat Sheet</h3>
-          <p class="text-sm text-muted mt-2">We don't hand out generic PDFs. Jump into the <strong class="text-white">IRON AI BRAIN</strong> (or the 8-Step Physique Scan) to generate a 1-page printable blueprint locked to your exact body, goal, and schedule.</p>
+          <p class="text-sm text-muted mt-2">Complete the <strong class="text-white">8-Step Physique Scan</strong> to generate a 1-page printable blueprint locked to your exact body, goal, and schedule.</p>
         </div>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <button type="button" onclick="goToAIBrainFromModal()" class="w-full py-3.5 rounded-xl btn-gold font-display font-bold text-sm">
-            Go to IRON AI BRAIN →
-          </button>
-          <button type="button" onclick="goToScanFromModal()" class="w-full py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-display font-bold text-sm transition-all">
-            Start 8-Step Scan
-          </button>
-        </div>
+        <button type="button" onclick="goToScanFromModal()" class="w-full py-3.5 rounded-xl btn-gold font-display font-bold text-sm">
+          Start 8-Step Scan →
+        </button>
       </div>
 
-      <!-- Personalized Print-Ready Cheat Sheet State -->
       <div id="cs-unlocked" class="hidden space-y-5">
         <div class="no-print flex flex-col sm:flex-row sm:items-center gap-3 pb-4 border-b border-white/10">
           <input id="cs-owner-input" type="text" placeholder="Your name or @handle (optional)" oninput="updateCheatSheetOwner(this.value)" class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-xs text-white placeholder:text-muted/60 focus:outline-none" />
@@ -1206,10 +912,6 @@
             <p class="font-mono text-[10px] uppercase tracking-widest text-gold mb-2.5">3-Step 14-Day Execution Checklist</p>
             <ul id="pcs-actions" class="space-y-2 text-xs sm:text-sm text-gray-200"></ul>
           </div>
-
-          <p class="pt-3 border-t border-white/10 font-mono text-[10px] text-muted/80 leading-relaxed">
-            Disclaimer: This personalized cheat sheet is generated for educational and informational purposes only and does not constitute medical, diagnostic, or clinical nutrition advice. Consult a qualified professional for injuries or medical conditions.
-          </p>
         </div>
 
         <button type="button" onclick="closeCheatSheetModal()" class="no-print w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 font-display font-bold text-sm">Close</button>
@@ -1226,7 +928,7 @@
     </div>
     <div id="cart-list" class="flex-1 overflow-y-auto p-6 space-y-4 no-scrollbar"></div>
     <div class="p-6 border-t border-white/10 bg-elevated/80 space-y-3">
-      <div class="flex justify-between items-center"><span class="text-sm text-muted">Subtotal</span><span id="cart-subtotal-val" class="font-mono text-2xl font-bold text-white">$0</span></div>
+      <div class="flex justify-between items-center"><span class="text-sm text-muted">Subtotal</span><span id="cart-subtotal-val" class="font-mono text-2xl font-bold text-white">$0.00</span></div>
       <button id="cart-checkout-btn" type="button" class="w-full py-4 rounded-xl btn-gold font-display font-bold text-sm disabled:opacity-40">Proceed to Checkout</button>
       <p class="text-center font-mono text-[10px] uppercase tracking-widest text-muted">Checkout by Gumroad</p>
     </div>
@@ -1244,9 +946,9 @@
 
   <script>
     const CATALOG = {
-      book1: { id: 'book1', name: 'Book 1: Training & Execution', sub: 'The Discipline Playbook (PDF)', price: 29 },
-      book2: { id: 'book2', name: 'Book 2: Fuel & Recovery', sub: 'Nutrition & Adaptation Manual (PDF)', price: 29 },
-      bundle: { id: 'bundle', name: 'Complete System Bundle', sub: 'Both Books + CSV Logbook', price: 45 }
+      book1: { id: 'book1', name: 'Book 1: Training & Execution', sub: 'The Discipline Playbook (PDF)', price: 19.99 },
+      book2: { id: 'book2', name: 'Book 2: Fuel & Recovery', sub: 'Nutrition & Adaptation Manual (PDF)', price: 19.99 },
+      bundle: { id: 'bundle', name: 'Complete System Bundle', sub: 'Both Books + CSV Logbook', price: 28.99 }
     };
     const PREVIEWS = {
       book1: { title: 'Chapter 2: Proximity to Failure (RIR)', body: '<p><strong>The Bottleneck:</strong> Stopping sets 6 reps early out of habit, or grinding every set to failure and burning out recovery.</p><p><strong>The Evidence Rule:</strong> Productive hypertrophy work generally lands between <strong>0–3 Reps in Reserve (RIR)</strong>.</p><div class="p-4 rounded-xl bg-obsidian border border-white/10 font-mono text-xs text-gold">✓ Heavy Compounds: 1–3 RIR<br/>✓ Safe Isolations: 0–2 RIR<br/>✓ Log Load | Reps | RIR immediately</div>' },
@@ -1255,7 +957,6 @@
     };
     let cart = [], sandboxLogs = [], sessionVol = 0;
 
-    // 1. HERO CANVAS
     (function () {
       const c = document.getElementById('hero-canvas'), ctx = c.getContext('2d');
       let w, h, pts = [], mx = -999, my = -999;
@@ -1285,7 +986,6 @@
       loop();
     })();
 
-    // 2. 3D TILT & SCROLL REVEAL
     document.querySelectorAll('.tilt-card').forEach(el => {
       el.addEventListener('mousemove', e => {
         const r = el.getBoundingClientRect();
@@ -1296,7 +996,6 @@
     const obs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-    // 3. LIVE LOGBOOK SANDBOX
     function logSandboxSet() {
       const ex = document.getElementById('log-exercise').value;
       const load = parseFloat(document.getElementById('log-load').value) || 0;
@@ -1318,7 +1017,6 @@
       ).join('');
     }
 
-    // 4. 8-STEP PHYSIQUE SCAN
     const SCAN_TOTAL = 8;
     let scanStep = 1;
     const scanState = { goal: 'cut', units: 'metric', pace: 'sustainable', exp: 'intermediate', days: 4, session: '60m', equipment: 'commercial', bottleneck: 'plateaus', recId: 'bundle' };
@@ -1410,38 +1108,21 @@
 
         scanState.recId = (scanState.bottleneck === 'diet' || scanState.bottleneck === 'recovery') ? 'book2' : (scanState.bottleneck === 'plateaus' ? 'book1' : 'bundle');
         const p = CATALOG[scanState.recId];
-        document.getElementById('r-rec-name').textContent = `${p.name} — $${p.price}`;
+        document.getElementById('r-rec-name').textContent = `${p.name} — $${p.price.toFixed(2)}`;
+        document.getElementById('r-bundle-offer').classList.toggle('hidden', scanState.recId === 'bundle');
 
         document.getElementById('scan-analyzing').classList.add('hidden');
         document.getElementById('scan-results').classList.remove('hidden');
-      }, 1150);
+      }, 950);
     }
 
-    // 5. CALCULATOR
-    function updateLiveCalc() {
-      const weightSlider = document.getElementById('c-weight-slider');
-      const goalEl = document.getElementById('c-goal');
-      const expEl = document.getElementById('c-exp');
-      const weightDisplay = document.getElementById('c-weight-display');
-      const proteinOut = document.getElementById('c-protein-out');
-      const setsOut = document.getElementById('c-sets-out');
-      if (!weightSlider || !goalEl || !expEl || !weightDisplay || !proteinOut || !setsOut) return;
-
-      const w = parseFloat(weightSlider.value) || 80;
-      const g = goalEl.value, e = expEl.value;
-      weightDisplay.textContent = `${w} kg`;
-      const lo = g === 'cut' ? 2.0 : 1.6, hi = g === 'cut' ? 2.4 : 2.2;
-      proteinOut.textContent = `${Math.round(w * lo)}–${Math.round(w * hi)} g`;
-      setsOut.textContent = { beginner: '10–12', intermediate: '12–16', advanced: '14–20' }[e];
-    }
-
-    // 6. MODALS & ACCORDION
     function openPreview(id) { document.getElementById('pv-title').textContent = PREVIEWS[id].title; document.getElementById('pv-body').innerHTML = PREVIEWS[id].body; document.getElementById('preview-modal').classList.remove('hidden'); }
     function closePreview() { document.getElementById('preview-modal').classList.add('hidden'); }
 
     function openCheatSheetModal() {
-      if (aiBrainState.lastAnalysis && aiBrainState.lastProfile) {
-        openPersonalCheatSheet();
+      const hasScanResults = !document.getElementById('scan-results').classList.contains('hidden');
+      if (hasScanResults) {
+        openPersonalCheatSheetFromScan();
       } else {
         document.getElementById('cs-gate').classList.remove('hidden');
         document.getElementById('cs-unlocked').classList.add('hidden');
@@ -1449,7 +1130,6 @@
       }
     }
     function closeCheatSheetModal() { document.getElementById('cs-modal').classList.add('hidden'); }
-    function goToAIBrainFromModal() { closeCheatSheetModal(); document.getElementById('ai-brain').scrollIntoView({ behavior: 'smooth' }); }
     function goToScanFromModal() { closeCheatSheetModal(); document.getElementById('scan').scrollIntoView({ behavior: 'smooth' }); }
 
     function updateCheatSheetOwner(val) {
@@ -1457,32 +1137,41 @@
       document.getElementById('pcs-owner-title').textContent = clean ? `${clean.toUpperCase()} — BLUEPRINT` : 'CUSTOM BLUEPRINT';
     }
 
-    function openPersonalCheatSheet() {
-      const p = aiBrainState.lastProfile;
-      const a = aiBrainState.lastAnalysis;
-      if (!p || !a) {
-        openCheatSheetModal();
-        return;
-      }
-      const calNum = parseInt(String(a.dailyCalories || '2200').replace(/[^\d]/g, ''), 10) || 2200;
-      const protNums = String(a.dailyProtein || '160').match(/\d+/g);
-      const avgProt = protNums ? (protNums.length >= 2 ? Math.round((Number(protNums[0]) + Number(protNums[1])) / 2) : Number(protNums[0])) : Math.round(p.weightKg * 1.9);
+    function openPersonalCheatSheetFromScan() {
+      const age = parseFloat(document.getElementById('s-age').value) || 25;
+      const hCm = scanState.units === 'metric'
+        ? (parseFloat(document.getElementById('s-height-cm').value) || 178)
+        : (((parseFloat(document.getElementById('s-height-ft').value) || 5) * 12 + (parseFloat(document.getElementById('s-height-in').value) || 10)) * 2.54);
+      const wKg = scanState.units === 'metric'
+        ? (parseFloat(document.getElementById('s-weight').value) || 80)
+        : ((parseFloat(document.getElementById('s-weight').value) || 176) * 0.453592);
+      const cals = document.getElementById('r-cal-target').textContent || '2,100 kcal';
+      const protein = document.getElementById('r-protein').textContent || '160–192 g';
+      const split = document.getElementById('r-split').textContent || 'Upper / Lower 4d';
+      const vol = document.getElementById('r-vol').textContent || '12–16 sets/wk • 0–3 RIR';
+      const sleepHrs = parseFloat(document.getElementById('s-sleep-slider').value) || 7;
+      const calNum = parseInt(String(cals).replace(/[^\d]/g, ''), 10) || 2100;
+      const protNums = String(protein).match(/\d+/g);
+      const avgProt = protNums ? (protNums.length >= 2 ? Math.round((Number(protNums[0]) + Number(protNums[1])) / 2) : Number(protNums[0])) : Math.round(wKg * 2.0);
       const fatG = Math.round((calNum * 0.25) / 9);
       const carbG = Math.max(50, Math.round((calNum - avgProt * 4 - fatG * 9) / 4));
 
       document.getElementById('pcs-date').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-      document.getElementById('pcs-sex-goal').textContent = `${p.sex === 'woman' ? 'Woman' : 'Man'} • ${p.goal}`;
-      document.getElementById('pcs-stats').textContent = `${p.age}y • ${p.heightCm}cm • ${p.weightKg}kg`;
-      document.getElementById('pcs-exp').textContent = p.experience;
-      document.getElementById('pcs-days').textContent = `${p.daysPerWeek} Days / Wk`;
-      document.getElementById('pcs-cals').textContent = a.dailyCalories || `${calNum} kcal`;
-      document.getElementById('pcs-protein').textContent = a.dailyProtein || `${avgProt} g`;
+      document.getElementById('pcs-sex-goal').textContent = `Goal • ${scanState.goal.toUpperCase()}`;
+      document.getElementById('pcs-stats').textContent = `${age}y • ${Math.round(hCm)}cm • ${Math.round(wKg)}kg`;
+      document.getElementById('pcs-exp').textContent = scanState.exp;
+      document.getElementById('pcs-days').textContent = `${scanState.days} Days / Wk`;
+      document.getElementById('pcs-cals').textContent = cals;
+      document.getElementById('pcs-protein').textContent = protein;
       document.getElementById('pcs-carbs-fats').textContent = `~${carbG}g C / ~${fatG}g F`;
-      document.getElementById('pcs-split').textContent = a.recommendedSplit || 'Upper / Lower';
-      document.getElementById('pcs-vol').textContent = a.volumeAndRIR || '12–16 sets/wk • 0–3 RIR';
-      document.getElementById('pcs-recovery').textContent = a.recoveryPriority || '7–9 hrs sleep';
-      document.getElementById('pcs-actions').innerHTML = (a.actionSteps || []).slice(0, 3)
-        .map((st, idx) => `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded border border-gold/60 text-gold font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span><span>${st}</span></li>`).join('');
+      document.getElementById('pcs-split').textContent = split;
+      document.getElementById('pcs-vol').textContent = vol;
+      document.getElementById('pcs-recovery').textContent = `${sleepHrs.toFixed(1)} hrs sleep target`;
+      document.getElementById('pcs-actions').innerHTML = [
+        `Hit ${protein} protein daily across 3–5 meals.`,
+        `Run ${split} with ${vol}.`,
+        `Log Load | Reps | RIR every session and review weekly averages.`
+      ].map((st, idx) => `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded border border-gold/60 text-gold font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span><span>${st}</span></li>`).join('');
 
       updateCheatSheetOwner(document.getElementById('cs-owner-input').value);
       document.getElementById('cs-gate').classList.add('hidden');
@@ -1491,35 +1180,16 @@
     }
 
     function downloadCheatSheetTxt() {
-      const p = aiBrainState.lastProfile;
-      const a = aiBrainState.lastAnalysis;
-      if (!p || !a) return;
       const owner = (document.getElementById('cs-owner-input').value || '').trim() || 'CUSTOM BLUEPRINT';
-      const carbsFats = document.getElementById('pcs-carbs-fats').textContent;
       const lines = [
         `IRON SIMPLIFIED — PERSONAL 1-PAGE CHEAT SHEET`,
         `OWNER: ${owner.toUpperCase()}`,
         `DATE: ${document.getElementById('pcs-date').textContent}`,
         `==================================================`,
-        `PROFILE: ${p.sex === 'woman' ? 'Woman' : 'Man'} | Goal: ${p.goal} | Age: ${p.age} | ${p.heightCm}cm | ${p.weightKg}kg`,
-        `EXPERIENCE: ${p.experience} | FREQUENCY: ${p.daysPerWeek} Days/Week`,
-        `BOTTLENECK: ${p.bottleneck}`,
-        ``,
-        `NUTRITION TARGETS`,
-        `- Daily Calories: ${a.dailyCalories}`,
-        `- Daily Protein: ${a.dailyProtein}`,
-        `- Estimated Carbs/Fats: ${carbsFats}`,
-        ``,
-        `TRAINING & RECOVERY BLUEPRINT`,
-        `- Split: ${a.recommendedSplit}`,
-        `- Volume & RIR: ${a.volumeAndRIR}`,
-        `- Recovery Priority: ${a.recoveryPriority}`,
-        ``,
-        `14-DAY EXECUTION CHECKLIST`,
-        ...(a.actionSteps || []).slice(0, 3).map((s, i) => `[ ] 0${i + 1}. ${s}`),
-        ``,
-        `--------------------------------------------------`,
-        `Disclaimer: Educational and informational purposes only. Not medical or clinical nutrition advice.`
+        `GOAL: ${scanState.goal} | EXP: ${scanState.exp} | FREQUENCY: ${scanState.days} Days/Week`,
+        `CALORIES: ${document.getElementById('pcs-cals').textContent} | PROTEIN: ${document.getElementById('pcs-protein').textContent}`,
+        `SPLIT: ${document.getElementById('pcs-split').textContent} | ${document.getElementById('pcs-vol').textContent}`,
+        `RECOVERY: ${document.getElementById('pcs-recovery').textContent}`
       ];
       const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -1534,7 +1204,6 @@
 
     document.querySelectorAll('.accordion-trigger').forEach(b => b.addEventListener('click', () => { const it = b.parentElement, o = it.classList.contains('open'); document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open')); if (!o) it.classList.add('open'); }));
 
-    // 7. CART DRAWER
     const cp = document.getElementById('cart-panel'), cb = document.getElementById('cart-backdrop');
     function openCart() { cb.classList.remove('hidden'); setTimeout(() => cb.classList.remove('opacity-0'), 10); cp.classList.remove('translate-x-full'); }
     function closeCart() { cb.classList.add('opacity-0'); cp.classList.add('translate-x-full'); setTimeout(() => cb.classList.add('hidden'), 300); }
@@ -1546,236 +1215,15 @@
     function renderCart() {
       const n = cart.reduce((s, i) => s + i.qty, 0), sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
       document.getElementById('cart-count-badge').textContent = n; document.getElementById('cart-drawer-qty').textContent = n;
-      document.getElementById('cart-subtotal-val').textContent = `$${sub}`;
+      document.getElementById('cart-subtotal-val').textContent = `$${sub.toFixed(2)}`;
       document.getElementById('cart-checkout-btn').disabled = !cart.length;
-      document.getElementById('cart-list').innerHTML = cart.length ? cart.map(i => `<div class="p-4 rounded-2xl bg-elevated border border-white/10 space-y-2"><div class="flex justify-between"><div><h4 class="font-display text-sm font-bold text-white">${i.name}</h4><p class="font-mono text-[10px] text-muted">${i.sub}</p></div><button onclick="changeQty('${i.id}',-99)" class="text-muted hover:text-red-400">✕</button></div><div class="flex justify-between items-center pt-2 border-t border-white/5"><span class="font-mono text-xs text-muted">Digital download</span><span class="font-mono text-sm font-bold text-gold">$${i.price * i.qty}</span></div></div>`).join('') : '<p class="text-center text-muted text-sm py-12">Your cart is empty.</p>';
+      document.getElementById('cart-list').innerHTML = cart.length ? cart.map(i => `<div class="p-4 rounded-2xl bg-elevated border border-white/10 space-y-2"><div class="flex justify-between"><div><h4 class="font-display text-sm font-bold text-white">${i.name}</h4><p class="font-mono text-[10px] text-muted">${i.sub}</p></div><button onclick="changeQty('${i.id}',-99)" class="text-muted hover:text-red-400">✕</button></div><div class="flex justify-between items-center pt-2 border-t border-white/5"><span class="font-mono text-xs text-muted">Digital download</span><span class="font-mono text-sm font-bold text-gold">$${(i.price * i.qty).toFixed(2)}</span></div></div>`).join('') : '<p class="text-center text-muted text-sm py-12">Your cart is empty.</p>';
     }
-    // Paste your Gumroad product links here
     const CHECKOUT_LINKS = { book1: '', book2: '', bundle: '' };
     document.getElementById('cart-checkout-btn').addEventListener('click', () => { if (!cart.length) return; const url = CHECKOUT_LINKS[cart[0].id]; if (url) { window.location.href = url; return; } closeCart(); document.getElementById('checkout-done-modal').classList.remove('hidden'); });
     function resetDemoCheckout() { document.getElementById('checkout-done-modal').classList.add('hidden'); }
 
-    // 8. IRON AI BRAIN (GEMINI API via /api/gemini)
-    const aiBrainState = {
-      sex: 'man',
-      recId: 'bundle',
-      lastProfile: null,
-      lastAnalysis: null,
-      chatHistory: []
-    };
-
-    function setAISex(sex) {
-      aiBrainState.sex = sex;
-      const manBtn = document.getElementById('ai-sex-man');
-      const womanBtn = document.getElementById('ai-sex-woman');
-      if (sex === 'man') {
-        manBtn.className = 'py-3 rounded-xl font-display font-bold text-sm border transition-all bg-gold text-obsidian border-gold';
-        womanBtn.className = 'py-3 rounded-xl font-display font-bold text-sm border transition-all bg-elevated text-gray-300 border-white/10 hover:border-gold/40';
-      } else {
-        womanBtn.className = 'py-3 rounded-xl font-display font-bold text-sm border transition-all bg-gold text-obsidian border-gold';
-        manBtn.className = 'py-3 rounded-xl font-display font-bold text-sm border transition-all bg-elevated text-gray-300 border-white/10 hover:border-gold/40';
-      }
-    }
-
-    function pullFromScanToAI() {
-      const age = document.getElementById('s-age')?.value || 25;
-      const hCm = scanState.units === 'metric'
-        ? (parseFloat(document.getElementById('s-height-cm')?.value) || 178)
-        : Math.round(((parseFloat(document.getElementById('s-height-ft')?.value) || 5) * 12 + (parseFloat(document.getElementById('s-height-in')?.value) || 10)) * 2.54);
-      const wKg = scanState.units === 'metric'
-        ? Math.round(parseFloat(document.getElementById('s-weight')?.value) || 80)
-        : Math.round((parseFloat(document.getElementById('s-weight')?.value) || 176) * 0.453592);
-
-      document.getElementById('ai-age').value = age;
-      document.getElementById('ai-height').value = hCm;
-      document.getElementById('ai-weight').value = wKg;
-
-      const goalMap = { cut: 'Fat Loss', muscle: 'Lean Bulk', recomp: 'Recomp' };
-      if (goalMap[scanState.goal]) document.getElementById('ai-goal').value = goalMap[scanState.goal];
-      const expMap = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
-      if (expMap[scanState.exp]) document.getElementById('ai-exp').value = expMap[scanState.exp];
-      document.getElementById('ai-days').value = String(scanState.days || 4);
-
-      const bnMap = {
-        plateaus: 'Plateauing Lifts',
-        diet: 'Inconsistent Diet',
-        recovery: 'Low Recovery / Sleep',
-        hopping: 'Program Hopping'
-      };
-      if (bnMap[scanState.bottleneck]) document.getElementById('ai-bottleneck').value = bnMap[scanState.bottleneck];
-
-      const sleepHrs = document.getElementById('s-sleep-slider')?.value || '7.0';
-      const existingNotes = document.getElementById('ai-notes').value.trim();
-      if (!existingNotes) {
-        document.getElementById('ai-notes').value = `Pulled from 8-Step Scan: ${scanState.equipment} gym, ${scanState.session} sessions, averaging ${sleepHrs} hrs sleep/night.`;
-      }
-      document.getElementById('ai-brain').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    async function callGeminiWithRetry(payload, retries = 3) {
-      const apiUrl = '/api/gemini';
-      let delay = 1000;
-      for (let i = 0; i < retries; i++) {
-        const response = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (response.ok) return await response.json();
-        if (i < retries - 1) {
-          await new Promise(r => setTimeout(r, delay));
-          delay *= 2;
-        } else {
-          throw new Error(`Gemini API HTTP ${response.status}`);
-        }
-      }
-    }
-
-    function renderAIAnalysis(data, profile) {
-      aiBrainState.lastAnalysis = data;
-      aiBrainState.recId = CATALOG[data.recommendedPlaybookId] ? data.recommendedPlaybookId : 'bundle';
-      const pb = CATALOG[aiBrainState.recId];
-
-      document.getElementById('ai-out-context').textContent = `${profile.sex === 'woman' ? 'Woman' : 'Man'} • ${profile.goal}`;
-      document.getElementById('ai-out-summary').textContent = data.diagnosticSummary || '';
-      document.getElementById('ai-out-cals').textContent = data.dailyCalories || '—';
-      document.getElementById('ai-out-protein').textContent = data.dailyProtein || '—';
-      document.getElementById('ai-out-recovery').textContent = data.recoveryPriority || '7–9 hrs sleep';
-      document.getElementById('ai-out-split').textContent = data.recommendedSplit || 'Upper / Lower 4d';
-      document.getElementById('ai-out-volume').textContent = data.volumeAndRIR || '';
-      document.getElementById('ai-out-actions').innerHTML = (data.actionSteps || []).slice(0, 3)
-        .map((step, i) => `<li class="flex gap-2.5"><span class="font-mono text-gold font-bold shrink-0">0${i + 1}.</span><span>${step}</span></li>`).join('');
-      document.getElementById('ai-out-playbook-title').textContent = `${pb.name} — $${pb.price}`;
-      document.getElementById('ai-out-playbook-reason').textContent = data.recommendedPlaybookReason || '';
-      document.getElementById('ai-out-cart-btn').textContent = `Add ${pb.id === 'bundle' ? 'Bundle' : 'Playbook'} — $${pb.price}`;
-    }
-
-    async function runAIBrainAnalysis() {
-      const profile = {
-        sex: aiBrainState.sex,
-        age: parseInt(document.getElementById('ai-age').value) || 25,
-        heightCm: parseFloat(document.getElementById('ai-height').value) || 178,
-        weightKg: parseFloat(document.getElementById('ai-weight').value) || 80,
-        goal: document.getElementById('ai-goal').value,
-        experience: document.getElementById('ai-exp').value,
-        daysPerWeek: parseInt(document.getElementById('ai-days').value) || 4,
-        bottleneck: document.getElementById('ai-bottleneck').value,
-        notes: document.getElementById('ai-notes').value.trim() || 'None provided'
-      };
-      aiBrainState.lastProfile = profile;
-      aiBrainState.chatHistory = [];
-      document.getElementById('ai-chat-history').innerHTML = '';
-      document.getElementById('ai-error-banner').classList.add('hidden');
-      document.getElementById('ai-empty-state').classList.add('hidden');
-      document.getElementById('ai-result-state').classList.add('hidden');
-      document.getElementById('ai-loading-state').classList.remove('hidden');
-      document.getElementById('ai-run-btn').disabled = true;
-
-      // Local offline/formula AI Brain (no Gemini API calls)
-      await new Promise(r => setTimeout(r, 450));
-      const isWoman = profile.sex === 'woman';
-      const bmr = Math.round((10 * profile.weightKg + 6.25 * profile.heightCm - 5 * profile.age + (isWoman ? -161 : 5)) * 1.55);
-      const delta = profile.goal === 'Fat Loss' ? -400 : (profile.goal === 'Lean Bulk' ? 250 : 0);
-      const targetCals = Math.max(1300, Math.round((bmr + delta) / 25) * 25);
-      const pMultLo = profile.goal === 'Fat Loss' ? 2.0 : 1.6;
-      const pMultHi = profile.goal === 'Fat Loss' ? 2.4 : 2.2;
-      const loG = Math.round(profile.weightKg * pMultLo);
-      const hiG = Math.round(profile.weightKg * pMultHi);
-      const splitMap = {
-        3: 'Full Body (3 Days)',
-        4: 'Upper / Lower (4 Days)',
-        5: 'PPL + Upper/Lower (5 Days)',
-        6: 'Push / Pull / Legs (6 Days)'
-      };
-      const volRange = profile.experience === 'Beginner' ? '10–12' : (profile.experience === 'Advanced' ? '14–20' : '12–16');
-      const recId = (profile.bottleneck === 'Inconsistent Diet' || profile.bottleneck === 'Low Recovery / Sleep')
-        ? 'book2'
-        : (profile.bottleneck === 'Plateauing Lifts' ? 'book1' : 'bundle');
-
-      const noteHint = profile.notes !== 'None provided'
-        ? ` Noted context: "${profile.notes.slice(0, 120)}" — prioritize joint-safe movement substitutions and steady logging.`
-        : '';
-
-      renderAIAnalysis({
-        diagnosticSummary: `Local IRON AI diagnostic for a ${profile.sex} (${profile.experience}) targeting ${profile.goal} at ${profile.weightKg} kg. Primary bottleneck: ${profile.bottleneck}.${noteHint}`,
-        dailyCalories: `${targetCals.toLocaleString()} kcal`,
-        dailyProtein: `${loG}–${hiG} g`,
-        recoveryPriority: isWoman ? '7.5–9 hrs sleep + steady recovery across cycle phases' : '7–9 hrs sleep + deload when lifts stall',
-        recommendedSplit: splitMap[profile.daysPerWeek] || 'Upper / Lower (4 Days)',
-        volumeAndRIR: `${volRange} hard sets/muscle/week at 0–3 RIR (1–3 RIR compounds, 0–2 RIR isolations).`,
-        actionSteps: [
-          `Hit ${loG}–${hiG} g protein daily across 3–5 meals and track weekly average bodyweight.`,
-          `Run ${splitMap[profile.daysPerWeek] || 'Upper / Lower (4 Days)'} with double progression (Load | Reps | RIR).`,
-          `Address "${profile.bottleneck}" first before adding extra exercises or supplements.`
-        ],
-        recommendedPlaybookId: recId,
-        recommendedPlaybookReason: 'Matches your primary bottleneck with structured checklists and weekly progression rules.'
-      }, profile);
-
-      document.getElementById('ai-loading-state').classList.add('hidden');
-      document.getElementById('ai-result-state').classList.remove('hidden');
-      document.getElementById('ai-run-btn').disabled = false;
-    }
-
-    function addRecommendedAIPlaybook() {
-      addToCart(aiBrainState.recId || 'bundle');
-    }
-
-    function appendAIChatBubble(role, text) {
-      const box = document.getElementById('ai-chat-history');
-      const div = document.createElement('div');
-      div.className = role === 'user'
-        ? 'ml-auto max-w-[85%] px-3.5 py-2.5 rounded-2xl bg-gold/15 border border-gold/30 text-xs sm:text-sm text-white'
-        : 'mr-auto max-w-[90%] px-3.5 py-2.5 rounded-2xl bg-obsidian border border-white/10 text-xs sm:text-sm text-gray-200 leading-relaxed';
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function buildLocalCoachReply(question, state) {
-      const q = question.toLowerCase();
-      const p = state.lastProfile;
-      const w = p?.weightKg || 80;
-      const sexLabel = (p?.sex || state.sex) === 'woman' ? 'woman' : 'man';
-
-      if (q.includes('protein') || q.includes('rest day') || q.includes('بروتين')) {
-        const lo = Math.round(w * 1.8), hi = Math.round(w * 2.2);
-        return `For a ${sexLabel} at ${w} kg, keep protein steady on rest days (${lo}–${hi} g/day) to support tissue repair; adjust mainly carbs/total calories if your goal is fat loss.`;
-      }
-      if (q.includes('knee') || q.includes('squat') || q.includes('pain') || q.includes('ركب') || q.includes('swap')) {
-        return `Swap deep barbell squats to a joint-friendly variation (leg press, reverse lunges, or Spanish squats) with a controlled 2–3s eccentric at 1–3 RIR, and stop any set that causes sharp joint pain.`;
-      }
-      if (q.includes('rir') || q.includes('failure') || q.includes('volume') || q.includes('sets')) {
-        return `Keep heavy compounds at 1–3 RIR and safe isolations at 0–2 RIR. Log Load, Reps, and RIR every session, and only add load after hitting the top of your rep range.`;
-      }
-      if (q.includes('sleep') || q.includes('recovery') || q.includes('deload') || q.includes('نوم')) {
-        return `Aim for 7–9 hours of sleep with a consistent wake time. If lifts stall across 2+ sessions with rising joint fatigue, take a 1-week deload (cut sets by ~40–50%, keep 3–4 RIR).`;
-      }
-      return `Based on your ${sexLabel} profile (${p?.goal || 'Recomp'}), focus on consistent weekly averages: hit your protein target, keep hard sets in the 0–3 RIR window, and use your Personal 1-Page Cheat Sheet to track execution.`;
-    }
-
-    document.getElementById('ai-chat-form').addEventListener('submit', async e => {
-      e.preventDefault();
-      const input = document.getElementById('ai-chat-input');
-      const q = input.value.trim();
-      if (!q) return;
-      input.value = '';
-      appendAIChatBubble('user', q);
-      const sendBtn = document.getElementById('ai-chat-send');
-      sendBtn.disabled = true;
-      sendBtn.textContent = '...';
-
-      await new Promise(r => setTimeout(r, 180));
-      const reply = buildLocalCoachReply(q, aiBrainState);
-      aiBrainState.chatHistory.push({ role: 'user', parts: [{ text: q }] });
-      aiBrainState.chatHistory.push({ role: 'model', parts: [{ text: reply }] });
-      appendAIChatBubble('model', reply);
-
-      sendBtn.disabled = false;
-      sendBtn.textContent = 'Send';
-    });
-
-    renderScanStep(1); updateLiveCalc(); renderCart();
+    renderScanStep(1); renderCart();
     document.querySelectorAll('#m-menu a, #m-menu button').forEach(e => e.addEventListener('click', () => document.getElementById('m-menu').open = false));
   </script>
 </body>
