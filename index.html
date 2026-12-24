@@ -47,6 +47,18 @@
     h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
 
+    /* Custom Luxury Gold Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #070709; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #F3D98B 0%, #D4AF37 50%, #9A7B1F 100%);
+      border-radius: 999px;
+      border: 2px solid #070709;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: #F3D98B; }
+    html { scrollbar-width: thin; scrollbar-color: #D4AF37 #070709; }
+
+    /* Subtle Museum Film Grain Overlay */
     body::before {
       content: "";
       position: fixed;
@@ -63,12 +75,23 @@
       -webkit-text-fill-color: transparent;
     }
     .btn-gold {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(120deg, #9A7B1F 0%, #D4AF37 35%, #F3D98B 55%, #D4AF37 75%, #9A7B1F 100%);
       background-size: 220% 100%;
       color: #070709;
       transition: background-position 0.55s ease, transform 0.2s ease, box-shadow 0.3s ease;
       box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.45);
     }
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.45) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+    }
+    .btn-gold:hover::after { transform: translateX(120%); }
     .btn-gold:hover {
       background-position: 100% 0;
       transform: translateY(-1px);
@@ -79,6 +102,10 @@
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .glass-panel:hover {
+      box-shadow: 0 22px 55px -24px rgba(212, 175, 55, 0.25);
     }
     .glass-nav {
       background: rgba(7, 7, 9, 0.76);
@@ -168,31 +195,38 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    @media print {
-      body * { visibility: hidden !important; }
-      #personal-cs-print-area, #personal-cs-print-area * { visibility: visible !important; }
-      #personal-cs-print-area {
-        position: fixed !important;
-        inset: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        background: #0B0B0D !important;
-        color: #F4F4F6 !important;
-        border: 2px solid #D4AF37 !important;
-        padding: 28px !important;
-        margin: 0 !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .no-print { display: none !important; }
+    #top-fab {
+      opacity: 0;
+      transform: translateY(16px) scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
     }
-    .text-\[9px\]{font-size:11px!important}.text-\[10px\]{font-size:12px!important}.text-\[11px\]{font-size:12.5px!important}
+    #top-fab.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    #iron-toast {
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #iron-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     section[id]{scroll-margin-top:72px}
   </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- TOP GOLD SCROLL PROGRESS BAR -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-white/[0.04] pointer-events-none">
+    <div id="scroll-progress-bar" class="h-full bg-gradient-to-r from-goldDeep via-gold to-goldLight transition-[width] duration-75" style="width: 0%;"></div>
+  </div>
 
   <!-- FLOATING GLASSMORPHIC NAVBAR -->
   <header class="fixed top-0 inset-x-0 z-40 glass-nav">
@@ -213,25 +247,18 @@
         <a href="#system" class="hover:text-gold transition-colors">System</a>
         <a href="#storefront" class="hover:text-gold transition-colors">Playbooks</a>
         <a href="#logbook" class="hover:text-gold transition-colors">Logbook</a>
-        <a href="#how-it-works" class="hover:text-gold transition-colors">Math</a>
         <a href="#faq" class="hover:text-gold transition-colors">FAQ</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <!-- Hidden (not deleted) Free Cheat Sheet trigger for later restoration -->
-        <button type="button" onclick="openCheatSheetModal()" class="hidden px-3.5 py-2 rounded-lg text-[11px] font-mono uppercase tracking-wider text-gold border border-gold/30 hover:bg-gold/10 transition-colors" data-hidden-feature="cheat-sheet">
-          Free Cheat Sheet
-        </button>
-        <details id="m-menu" class="lg:hidden relative">
+        <details id="m-menu" class="lg:hidden">
           <summary class="list-none cursor-pointer px-3 py-2 rounded-lg border border-white/10 text-white" aria-label="Menu">☰</summary>
-          <div class="fixed top-16 inset-x-0 bg-obsidian border-b border-white/10 p-4 flex flex-col z-50">
+          <div class="absolute top-full inset-x-0 bg-obsidian border-b border-white/10 p-4 flex flex-col">
             <a class="py-3 text-white" href="#scan">Physique Scan</a>
             <a class="py-3 text-white" href="#system">System</a>
             <a class="py-3 text-white" href="#storefront">Playbooks</a>
             <a class="py-3 text-white" href="#logbook">Logbook</a>
-            <a class="py-3 text-white" href="#how-it-works">How Numbers Are Calculated</a>
             <a class="py-3 text-white" href="#faq">FAQ</a>
-            <button type="button" class="hidden py-3 text-left text-gold" data-hidden-feature="cheat-sheet" onclick="openCheatSheetModal()">Free Cheat Sheet</button>
           </div>
         </details>
         <button id="cart-open-btn" type="button" class="relative px-3.5 py-2 rounded-lg bg-elevated hover:bg-glass border border-white/10 hover:border-gold/50 transition-all flex items-center gap-2" aria-label="Open Cart">
@@ -264,7 +291,7 @@
             <span class="gold-text">ZERO GUESSWORK.</span>
           </h1>
           <p class="text-base sm:text-lg text-muted max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-            A disciplined, evidence-based system for natural hypertrophy. Precision volume ranges, RIR calibration, and double-progression logs built into one zero-fluff playbook.
+            A disciplined, evidence-based system for natural hypertrophy. Start with the 8-Step Physique Scan to get your exact targets before choosing your playbook.
           </p>
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-9 font-mono text-[11px]">
             <span class="px-3 py-1.5 rounded-lg bg-elevated/90 border border-white/10 text-gray-200"><span class="text-gold font-semibold">VOL:</span> 10–20 sets/wk</span>
@@ -276,12 +303,12 @@
               Start Physique Scan
             </a>
             <a href="#storefront" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-panel hover:border-gold/45 text-white font-semibold text-sm tracking-wide transition-all text-center">
-              Explore Playbooks
-            
+              Get Complete Bundle — $28.99
             </a>
           </div>
         </div>
 
+        <!-- 3D Mouse-Tilting Playbook Stack -->
         <div class="lg:col-span-5 flex justify-center tilt-stage">
           <div class="tilt-card relative w-full max-w-sm h-[360px] sm:h-[400px] flex items-center justify-center cursor-pointer">
             <div class="absolute right-0 sm:right-3 top-6 w-56 sm:w-60 h-72 sm:h-80 rounded-2xl bg-gradient-to-b from-[#17171E] to-[#0B0B0E] border border-white/15 p-5 flex flex-col justify-between shadow-2xl" style="transform: rotate(7deg) translateZ(-20px);">
@@ -329,13 +356,13 @@
     </div>
   </section>
 
-  <!-- 2. 8-STEP PHYSIQUE SCAN & RESULTS DASHBOARD (FIRST) -->
+  <!-- 2. 8-STEP PHYSIQUE SCAN (FIRST) -->
   <section id="scan" class="py-20 sm:py-28 border-t border-white/[0.06]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Diagnostic Check</span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Step 1 • Personal Assessment</span>
         <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-2">8-Step Physique Scan</h2>
-        <p class="text-muted text-sm sm:text-base mt-3">Generate your personalized calories, SVG macro rings, weekly hard-set bar chart, and projected trajectory curve before you buy.</p>
+        <p class="text-muted text-sm sm:text-base mt-3">Generate your personalized calories, SVG macro rings, weekly hard-set bar chart, and recommended playbook.</p>
       </div>
 
       <div class="glass-panel rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/10">
@@ -350,6 +377,7 @@
         </div>
 
         <div id="scan-steps-wrap" class="min-h-[270px]">
+          <!-- Step 1: Primary Goal -->
           <div data-scan-step="1" class="scan-step step-in space-y-5">
             <h3 class="font-display text-xl sm:text-2xl font-bold text-white">1. Select your primary goal</h3>
             <div class="grid sm:grid-cols-3 gap-3.5">
@@ -368,32 +396,29 @@
             </div>
           </div>
 
+          <!-- Step 2: Sex & Current Stats -->
           <div data-scan-step="2" class="scan-step hidden space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">2. Biological sex, stats &amp; target</h3>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">2. Profile, stats &amp; target</h3>
               <div class="inline-flex rounded-xl bg-obsidian border border-white/10 p-1 self-start font-mono text-[11px]">
                 <button type="button" id="scan-unit-metric" onclick="setScanUnits('metric')" class="px-3 py-1.5 rounded-lg bg-gold text-obsidian font-bold transition-all">kg / cm</button>
                 <button type="button" id="scan-unit-imperial" onclick="setScanUnits('imperial')" class="px-3 py-1.5 rounded-lg text-muted hover:text-white transition-all">lb / ft</button>
               </div>
             </div>
-
-            <div class="grid grid-cols-2 gap-3 max-w-sm">
-              <button type="button" id="scan-sex-man" onclick="setScanSex('man')" class="py-2.5 rounded-xl font-display font-bold text-sm border bg-gold text-obsidian border-gold transition-all">Man</button>
-              <button type="button" id="scan-sex-woman" onclick="setScanSex('woman')" class="py-2.5 rounded-xl font-display font-bold text-sm border bg-obsidian text-gray-300 border-white/15 hover:border-gold/40 transition-all">Woman</button>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="pickScan('sex','man',this,false)" class="scan-option selected rounded-xl py-3 text-center font-display font-bold text-sm text-white">Man</button>
+              <button type="button" onclick="pickScan('sex','woman',this,false)" class="scan-option rounded-xl py-3 text-center font-display font-bold text-sm text-white">Woman</button>
             </div>
-
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div><label class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Age (18+)</label><input id="s-age" type="number" value="25" min="10" max="95" oninput="checkScanAgeNotice()" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
+              <div><label class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Age</label><input id="s-age" type="number" value="25" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
               <div id="s-metric-h"><label class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Height (cm)</label><input id="s-height-cm" type="number" value="178" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
               <div id="s-imperial-h" class="hidden"><label class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Height (ft/in)</label><div class="grid grid-cols-2 gap-2"><input id="s-height-ft" type="number" value="5" class="w-full px-3 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /><input id="s-height-in" type="number" value="10" class="w-full px-3 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div></div>
               <div><label id="s-weight-lbl" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Weight (kg)</label><input id="s-weight" type="number" value="80" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
               <div><label id="s-target-lbl" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Target (kg)</label><input id="s-target" type="number" value="74" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-white font-semibold focus:outline-none" /></div>
             </div>
-            <p id="s-age-warning" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-400/40 font-mono text-xs text-amber-200">
-              Calorie calculations are disabled for users under 18. Please consult a parent, guardian, or healthcare professional.
-            </p>
           </div>
 
+          <!-- Step 3: Timeline / Pace -->
           <div data-scan-step="3" class="scan-step hidden space-y-5">
             <h3 class="font-display text-xl sm:text-2xl font-bold text-white">3. Target timeline &amp; pace</h3>
             <div class="grid sm:grid-cols-3 gap-3.5">
@@ -403,6 +428,7 @@
             </div>
           </div>
 
+          <!-- Step 4: Experience -->
           <div data-scan-step="4" class="scan-step hidden space-y-5">
             <h3 class="font-display text-xl sm:text-2xl font-bold text-white">4. Training experience</h3>
             <div class="grid sm:grid-cols-3 gap-3.5">
@@ -412,6 +438,7 @@
             </div>
           </div>
 
+          <!-- Step 5: Days & Session Length -->
           <div data-scan-step="5" class="scan-step hidden space-y-5">
             <h3 class="font-display text-xl sm:text-2xl font-bold text-white">5. Days per week &amp; session length</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
@@ -427,6 +454,7 @@
             </div>
           </div>
 
+          <!-- Step 6: Equipment -->
           <div data-scan-step="6" class="scan-step hidden space-y-5">
             <h3 class="font-display text-xl sm:text-2xl font-bold text-white">6. Equipment access</h3>
             <div class="grid sm:grid-cols-3 gap-3.5">
@@ -436,6 +464,7 @@
             </div>
           </div>
 
+          <!-- Step 7: Bottleneck -->
           <div data-scan-step="7" class="scan-step hidden space-y-5">
             <h3 class="font-display text-xl sm:text-2xl font-bold text-white">7. Biggest current bottleneck</h3>
             <div class="grid sm:grid-cols-2 gap-3.5">
@@ -446,6 +475,7 @@
             </div>
           </div>
 
+          <!-- Step 8: Sleep & Recovery -->
           <div data-scan-step="8" class="scan-step hidden space-y-5">
             <h3 class="font-display text-xl sm:text-2xl font-bold text-white">8. Sleep &amp; daily recovery</h3>
             <div class="p-6 rounded-2xl bg-obsidian border border-white/10 space-y-4">
@@ -458,14 +488,16 @@
           </div>
         </div>
 
+        <!-- Analyzing Screen -->
         <div id="scan-analyzing" class="hidden py-16 text-center space-y-5">
           <div class="w-52 h-1 bg-white/10 rounded-full mx-auto overflow-hidden relative">
             <div class="scan-bar absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-goldLight to-transparent"></div>
           </div>
-          <p id="scan-status-line" class="font-mono text-xs sm:text-sm tracking-[0.18em] text-gold uppercase">Calculating Targets...</p>
-          <p class="text-xs text-muted">Calculating caloric target, macro rings, weekly hard sets, and trajectory.</p>
+          <p id="scan-status-line" class="font-mono text-xs sm:text-sm tracking-[0.18em] text-gold uppercase">Calculating your targets...</p>
+          <p class="text-xs text-muted">Building caloric target, macro rings, weekly hard sets, and trajectory.</p>
         </div>
 
+        <!-- Results Dashboard -->
         <div id="scan-results" class="hidden step-in space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/10">
             <div>
@@ -475,12 +507,7 @@
             <button type="button" onclick="renderScanStep(1)" class="self-start px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-mono text-[11px] text-gray-200">↻ Retake Scan</button>
           </div>
 
-          <div id="r-under18-box" class="hidden p-5 rounded-2xl bg-amber-500/10 border border-amber-400/40 space-y-2">
-            <p class="font-mono text-xs font-bold uppercase text-amber-300">Age Restriction (Under 18)</p>
-            <p class="text-sm text-gray-200">Calorie and deficit/surplus calculations are not generated for users under 18. Focus on consistent movement, sleep, and guidance from a parent, guardian, or doctor.</p>
-          </div>
-
-          <div id="r-metrics-grid" class="grid sm:grid-cols-3 gap-4">
+          <div class="grid sm:grid-cols-3 gap-4">
             <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
               <p class="font-mono text-[10px] uppercase text-muted">Target Calories</p>
               <p id="r-cal-target" class="font-mono text-2xl font-bold text-white mt-1">2,100 kcal</p>
@@ -489,7 +516,7 @@
             <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
               <p class="font-mono text-[10px] uppercase text-muted">Daily Protein</p>
               <p id="r-protein" class="font-mono text-2xl font-bold gold-text mt-1">160–192 g</p>
-              <p id="r-meals" class="font-mono text-[11px] text-muted mt-1">4 meals/day</p>
+              <p id="r-meals" class="font-mono text-[11px] text-muted mt-1">3–5 meals/day</p>
             </div>
             <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
               <p class="font-mono text-[10px] uppercase text-muted">Split &amp; Hard Sets</p>
@@ -498,7 +525,7 @@
             </div>
           </div>
 
-          <div id="r-charts-grid" class="grid md:grid-cols-2 gap-4">
+          <div class="grid md:grid-cols-2 gap-4">
             <div class="p-5 rounded-2xl bg-obsidian border border-white/10">
               <p class="font-mono text-[10px] uppercase tracking-widest text-gold mb-4">Visual Macro Rings</p>
               <div id="r-macro-rings" class="grid grid-cols-3 gap-3 text-center"></div>
@@ -509,7 +536,7 @@
             </div>
           </div>
 
-          <div id="r-traj-box" class="p-5 rounded-2xl bg-obsidian border border-white/10">
+          <div class="p-5 rounded-2xl bg-obsidian border border-white/10">
             <div class="flex justify-between mb-2">
               <span class="font-mono text-[10px] uppercase tracking-widest text-gold">Projected Physique Trajectory</span>
               <span id="r-proj-label" class="font-mono text-[11px] text-muted">12 Weeks</span>
@@ -519,33 +546,29 @@
 
           <ul id="r-actions" class="p-5 rounded-2xl bg-obsidian border border-white/10 space-y-2 text-sm text-gray-200"></ul>
 
-          <div class="space-y-3.5">
-            <div class="p-6 rounded-2xl bg-gradient-to-br from-[#1C1C26] to-obsidian border border-gold/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <span class="font-mono text-[10px] text-gold uppercase">Recommended Plan</span>
-                <h4 id="r-rec-name" class="font-display text-xl font-bold text-white mt-0.5">The Complete System Bundle — $28.99</h4>
-              </div>
-              <button type="button" onclick="addToCart(scanState.recId)" class="shrink-0 px-7 py-4 rounded-xl btn-gold font-display font-bold text-sm">
-                Add Recommended Plan to Cart
-              </button>
+          <!-- Recommended Plan -->
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-[#1C1C26] to-obsidian border border-gold/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-[10px] text-gold uppercase">Recommended Plan</span>
+              <h4 id="r-rec-name" class="font-display text-xl font-bold text-white mt-0.5">Complete System Bundle — $28.99</h4>
             </div>
+            <button type="button" onclick="addToCart(scanState.recId)" class="shrink-0 px-7 py-4 rounded-xl btn-gold font-display font-bold text-sm">
+              Add Recommended Plan to Cart
+            </button>
+          </div>
 
-            <div id="r-bundle-offer" class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#231E0E] via-[#17161B] to-obsidian border border-gold/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
-              <div class="space-y-1">
-                <div class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-goldLight">
-                  <span class="px-2 py-0.5 rounded bg-gold text-obsidian font-bold">SPECIAL OFFER</span>
-                  <span>SAVE $10.99 • BOTH BOOKS + CSV LOGBOOK</span>
-                </div>
-                <h4 class="font-display text-lg sm:text-xl font-bold text-white">
-                  Complete System Bundle — <span class="gold-text font-mono">$28.99</span>
-                  <span class="font-mono text-sm text-muted line-through ml-1.5">$39.99</span>
-                </h4>
-                <p class="text-xs text-gray-300">Unlock Book 1 + Book 2 + Editable Weekly Logbook in one instant download.</p>
-              </div>
-              <button type="button" onclick="addToCart('bundle')" class="shrink-0 px-6 py-3.5 rounded-xl bg-gold/15 hover:bg-gold hover:text-obsidian border border-gold text-gold font-display font-bold text-sm transition-all">
-                Claim Bundle Offer →
-              </button>
+          <!-- Special Offer on Bundle -->
+          <div id="r-bundle-offer" class="p-5 sm:p-6 rounded-2xl bg-obsidian border border-gold/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/35 font-mono text-[10px] text-gold uppercase tracking-wider mb-1.5">
+                Special Offer • Save $10.99
+              </span>
+              <h4 class="font-display text-lg font-bold text-white">Upgrade to Complete System Bundle — <span class="gold-text">$28.99</span> <span class="font-mono text-xs text-muted line-through ml-1">$39.98</span></h4>
+              <p class="text-xs text-muted mt-1">Get both Book 1 &amp; Book 2 + the editable CSV Logbook for just $9.00 more than a single book.</p>
             </div>
+            <button type="button" onclick="addToCart('bundle')" class="shrink-0 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-gold hover:text-obsidian border border-gold/50 text-gold font-display font-bold text-sm transition-all">
+              Grab Bundle — $28.99
+            </button>
           </div>
         </div>
 
@@ -553,6 +576,12 @@
           <button id="scan-back-btn" type="button" onclick="scanPrev()" class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 font-mono text-[11px] text-gray-300 disabled:opacity-30">← Back</button>
           <button id="scan-next-btn" type="button" onclick="scanNext()" class="px-7 py-3.5 rounded-xl btn-gold font-display font-bold text-sm">Continue →</button>
         </div>
+      </div>
+
+      <!-- How We Calculate Your Numbers -->
+      <div class="mt-6 p-5 rounded-2xl bg-elevated/60 border border-white/10 text-xs text-muted leading-relaxed">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-gold block mb-1.5">How these numbers are estimated</span>
+        Calories use the Mifflin-St Jeor equation (adjusted for sex, age, height, weight, and moderate activity) plus a goal offset (−400/−550 kcal for cuts, +250 kcal for lean gain). Protein ranges are 1.6–2.2 g/kg/day (lean gain/recomp) or 2.0–2.4 g/kg/day (cut). Estimates are educational starting points—adjust using 14-day weight averages.
       </div>
     </div>
   </section>
@@ -645,6 +674,7 @@
       </div>
 
       <div class="grid lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+        <!-- Book 1 -->
         <div class="glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between font-mono text-[10px] tracking-widest mb-5">
@@ -675,6 +705,7 @@
           </div>
         </div>
 
+        <!-- Complete System Bundle -->
         <div class="relative rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-[#1E1C14] via-[#141418] to-obsidian border-2 border-gold shadow-2xl flex flex-col justify-between lg:-translate-y-3">
           <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-obsidian font-mono text-[10px] font-bold uppercase tracking-[0.16em] shadow-lg">
             Best Value • Save $10.99
@@ -698,7 +729,7 @@
             <div class="flex items-baseline justify-between">
               <div class="flex items-baseline gap-2.5">
                 <span class="font-mono text-4xl font-bold gold-text">$28.99</span>
-                <span class="font-mono text-sm text-muted line-through">$39.99</span>
+                <span class="font-mono text-sm text-muted line-through">$39.98</span>
               </div>
               <span class="font-mono text-[10px] text-gold uppercase">Instant access</span>
             </div>
@@ -711,6 +742,7 @@
           </div>
         </div>
 
+        <!-- Book 2 -->
         <div class="glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 hover:border-gold/40 transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between font-mono text-[10px] tracking-widest mb-5">
@@ -741,6 +773,10 @@
           </div>
         </div>
       </div>
+
+      <p class="text-center font-mono text-[11px] uppercase tracking-[0.18em] text-muted mt-10">
+        Secure Checkout by <span class="text-gold font-semibold">Gumroad</span> • 14-Day Refund Policy
+      </p>
     </div>
   </section>
 
@@ -819,35 +855,7 @@
     </div>
   </section>
 
-  <!-- 6. HOW THE NUMBERS ARE CALCULATED -->
-  <section id="how-it-works" class="py-20 border-t border-white/[0.06]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Methodology</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">How the Numbers Are Calculated</h2>
-        <p class="text-muted text-sm sm:text-base mt-2">Transparent starting formulas—always adjust using your 2-week average bodyweight and lift logs.</p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-5 text-sm">
-        <div class="glass-panel rounded-2xl p-6 border border-white/10 space-y-2">
-          <p class="font-mono text-[10px] uppercase tracking-widest text-gold">01 / Calories (18+)</p>
-          <p class="text-gray-200 leading-relaxed">Estimated maintenance uses Mifflin-St Jeor adjusted for sex (Man/Woman) and a 1.55 activity multiplier, then shifted by <strong>-400 to -550 kcal</strong> for cuts or <strong>+250 kcal</strong> for lean gains.</p>
-        </div>
-        <div class="glass-panel rounded-2xl p-6 border border-white/10 space-y-2">
-          <p class="font-mono text-[10px] uppercase tracking-widest text-gold">02 / Daily Protein</p>
-          <p class="text-gray-200 leading-relaxed">Unified across the site: <strong>1.6–2.2 g/kg</strong> for lean gain/maintenance and <strong>2.0–2.4 g/kg</strong> during cuts, split across 3–5 meals.</p>
-        </div>
-        <div class="glass-panel rounded-2xl p-6 border border-white/10 space-y-2">
-          <p class="font-mono text-[10px] uppercase tracking-widest text-gold">03 / Volume &amp; RIR</p>
-          <p class="text-gray-200 leading-relaxed">Hard sets sit at <strong>8–12</strong> (Beginner), <strong>12–16</strong> (Intermediate), or <strong>14–20</strong> (Advanced) per muscle/week at <strong>0–3 RIR</strong> using double progression.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Hidden (not deleted) AI Brain placeholder for later restoration -->
-  <section id="ai-brain" class="hidden" data-hidden-feature="ai-brain"></section>
-
-  <!-- 7. FAQ & FOOTER -->
+  <!-- 6. FAQ & FOOTER -->
   <section id="faq" class="py-20 border-t border-white/10">
     <div class="max-w-3xl mx-auto px-4">
       <h2 class="font-display font-bold text-3xl text-center mb-8">Questions</h2>
@@ -861,7 +869,7 @@
       </div>
       <div class="accordion-item border-b border-white/10">
         <button type="button" class="accordion-trigger w-full flex justify-between gap-4 py-4 text-left text-white">What is in the Complete Bundle?<span class="accordion-plus text-gold">+</span></button>
-        <div class="accordion-body"><p class="pb-4 text-muted">Both playbooks as PDFs plus an editable weekly logbook (CSV) for $28.99.</p></div>
+        <div class="accordion-body"><p class="pb-4 text-muted">Both playbooks as PDFs plus an editable weekly logbook (CSV).</p></div>
       </div>
       <div class="accordion-item border-b border-white/10">
         <button type="button" class="accordion-trigger w-full flex justify-between gap-4 py-4 text-left text-white">Is this medical advice?<span class="accordion-plus text-gold">+</span></button>
@@ -873,10 +881,10 @@
   <footer class="border-t border-white/10 py-10 px-4 text-sm text-muted">
     <div class="max-w-3xl mx-auto space-y-3">
       <p class="font-display font-bold text-white">Iron Simplified</p>
-      <p>Contact: <a href="mailto:iron.simplified1@gmail.com" class="text-gold hover:underline">iron.simplified1@gmail.com</a></p>
-      <details><summary class="cursor-pointer">Privacy</summary><p class="mt-2">Your Physique Scan and Logbook entries stay in your browser session and are not sent to any AI service.</p></details>
-      <details><summary class="cursor-pointer">Refunds (14-Day Policy)</summary><p class="mt-2">14-day refund policy: if you are dissatisfied with your digital playbook purchase, email <a href="mailto:iron.simplified1@gmail.com" class="text-gold hover:underline">iron.simplified1@gmail.com</a> within 14 days of purchase for a full refund.</p></details>
-      <p class="pt-2 text-xs text-muted">© 2026 Iron Simplified. All rights reserved.</p>
+      <p>Contact: <a href="mailto:iron.simplified1@gmail.com" class="text-gold hover:text-goldLight transition-colors">iron.simplified1@gmail.com</a></p>
+      <details><summary class="cursor-pointer">Privacy</summary><p class="mt-2">All calculations in the Physique Scan and Logbook Sandbox run locally in your browser. We do not collect or store your personal measurements on any server.</p></details>
+      <details><summary class="cursor-pointer">Refunds</summary><p class="mt-2">If you are not satisfied with your purchase, email <a href="mailto:iron.simplified1@gmail.com" class="text-gold">iron.simplified1@gmail.com</a> within 14 days for a full refund.</p></details>
+      <p class="pt-4 text-xs text-muted/80">© 2026 Iron Simplified. All rights reserved.</p>
     </div>
   </footer>
 
@@ -891,80 +899,6 @@
     </div>
   </div>
 
-  <!-- FREE PERSONALIZED CHEAT SHEET MODAL (HIDDEN UNTIL RESTORED) -->
-  <div id="cs-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto" data-hidden-feature="cheat-sheet">
-    <div class="w-full max-w-2xl glass-panel border border-gold/45 rounded-3xl p-6 sm:p-8 relative shadow-2xl my-auto">
-      <button type="button" onclick="closeCheatSheetModal()" class="no-print absolute top-4 right-4 p-2 text-muted hover:text-white">✕</button>
-
-      <div id="cs-gate" class="space-y-5">
-        <div>
-          <span class="font-mono text-[10px] text-gold uppercase tracking-widest">Personalized • Built For You Only</span>
-          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Unlock Your Custom 1-Page Cheat Sheet</h3>
-          <p class="text-sm text-muted mt-2">Complete the <strong class="text-white">8-Step Physique Scan</strong> to generate a 1-page printable blueprint locked to your exact body, goal, and schedule.</p>
-        </div>
-        <button type="button" onclick="goToScanFromModal()" class="w-full py-3.5 rounded-xl btn-gold font-display font-bold text-sm">
-          Start 8-Step Scan →
-        </button>
-      </div>
-
-      <div id="cs-unlocked" class="hidden space-y-5">
-        <div class="no-print flex flex-col sm:flex-row sm:items-center gap-3 pb-4 border-b border-white/10">
-          <input id="cs-owner-input" type="text" placeholder="Your name or @handle (optional)" oninput="updateCheatSheetOwner(this.value)" class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold font-mono text-xs text-white placeholder:text-muted/60 focus:outline-none" />
-          <div class="flex gap-2">
-            <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl btn-gold font-display font-bold text-xs whitespace-nowrap">
-              Print / Save as PDF
-            </button>
-            <button type="button" onclick="downloadCheatSheetTxt()" class="px-4 py-2.5 rounded-xl bg-elevated hover:bg-glass border border-gold/40 text-gold font-mono text-[11px] font-bold whitespace-nowrap transition-colors">
-              Download .TXT
-            </button>
-          </div>
-        </div>
-
-        <div id="personal-cs-print-area" class="p-6 sm:p-7 rounded-2xl bg-[#0B0B0D] border border-gold/40 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-gold/30">
-            <div>
-              <p class="font-mono text-[10px] tracking-[0.22em] text-gold uppercase">IRON SIMPLIFIED • PERSONAL BLUEPRINT</p>
-              <h3 id="pcs-owner-title" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">CUSTOM BLUEPRINT</h3>
-            </div>
-            <div class="text-left sm:text-right font-mono text-[10px] text-muted">
-              <p id="pcs-date"></p>
-              <p class="text-gold uppercase tracking-wider mt-0.5">1-PAGE EDITION</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-[11px]">
-            <div class="p-3 rounded-xl bg-[#141418] border border-white/10"><span class="text-[9px] text-muted block uppercase">Context</span><span id="pcs-sex-goal" class="text-white font-bold"></span></div>
-            <div class="p-3 rounded-xl bg-[#141418] border border-white/10"><span class="text-[9px] text-muted block uppercase">Stats</span><span id="pcs-stats" class="text-white font-bold"></span></div>
-            <div class="p-3 rounded-xl bg-[#141418] border border-white/10"><span class="text-[9px] text-muted block uppercase">Experience</span><span id="pcs-exp" class="text-white font-bold"></span></div>
-            <div class="p-3 rounded-xl bg-[#141418] border border-white/10"><span class="text-[9px] text-muted block uppercase">Frequency</span><span id="pcs-days" class="text-gold font-bold"></span></div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-3.5">
-            <div class="p-4 rounded-xl bg-[#141418] border border-gold/25 space-y-2">
-              <p class="font-mono text-[10px] uppercase tracking-widest text-gold">Nutrition Targets</p>
-              <div class="flex justify-between items-baseline border-b border-white/5 pb-1.5"><span class="text-xs text-muted">Daily Calories</span><span id="pcs-cals" class="font-mono text-base font-bold text-white"></span></div>
-              <div class="flex justify-between items-baseline border-b border-white/5 pb-1.5"><span class="text-xs text-muted">Daily Protein</span><span id="pcs-protein" class="font-mono text-base font-bold gold-text"></span></div>
-              <div class="flex justify-between items-baseline"><span class="text-xs text-muted">Est. Carbs / Fats</span><span id="pcs-carbs-fats" class="font-mono text-xs font-semibold text-gray-200"></span></div>
-            </div>
-            <div class="p-4 rounded-xl bg-[#141418] border border-white/10 space-y-2">
-              <p class="font-mono text-[10px] uppercase tracking-widest text-gold">Training Blueprint</p>
-              <div class="flex justify-between items-baseline border-b border-white/5 pb-1.5"><span class="text-xs text-muted">Split</span><span id="pcs-split" class="font-display text-sm font-bold text-white"></span></div>
-              <div class="flex justify-between items-baseline border-b border-white/5 pb-1.5"><span class="text-xs text-muted">Volume &amp; RIR</span><span id="pcs-vol" class="font-mono text-[11px] font-semibold text-gold text-right"></span></div>
-              <div class="flex justify-between items-baseline"><span class="text-xs text-muted">Recovery Focus</span><span id="pcs-recovery" class="font-mono text-[11px] text-gray-200 text-right"></span></div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-[#141418] border border-white/10">
-            <p class="font-mono text-[10px] uppercase tracking-widest text-gold mb-2.5">3-Step 14-Day Execution Checklist</p>
-            <ul id="pcs-actions" class="space-y-2 text-xs sm:text-sm text-gray-200"></ul>
-          </div>
-        </div>
-
-        <button type="button" onclick="closeCheatSheetModal()" class="no-print w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 font-display font-bold text-sm">Close</button>
-      </div>
-    </div>
-  </div>
-
   <!-- SLIDE-OVER SHOPPING CART DRAWER -->
   <div id="cart-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
   <aside id="cart-panel" class="fixed top-0 right-0 h-full w-full max-w-md bg-obsidian border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
@@ -974,9 +908,9 @@
     </div>
     <div id="cart-list" class="flex-1 overflow-y-auto p-6 space-y-4 no-scrollbar"></div>
     <div class="p-6 border-t border-white/10 bg-elevated/80 space-y-3">
-      <div class="flex justify-between items-center"><span class="text-sm text-muted">Subtotal</span><span id="cart-subtotal-val" class="font-mono text-2xl font-bold text-white">$0.00</span></div>
+      <div class="flex justify-between items-center"><span class="text-sm text-muted">Subtotal</span><span id="cart-subtotal-val" class="font-mono text-2xl font-bold text-white">$0</span></div>
       <button id="cart-checkout-btn" type="button" class="w-full py-4 rounded-xl btn-gold font-display font-bold text-sm disabled:opacity-40">Proceed to Checkout</button>
-      <p class="text-center font-mono text-[10px] uppercase tracking-widest text-muted">Checkout by Gumroad • 14-Day Refund Policy</p>
+      <p class="text-center font-mono text-[10px] uppercase tracking-widest text-muted">Checkout by <span class="text-gold">Gumroad</span></p>
     </div>
   </aside>
 
@@ -988,6 +922,19 @@
       <p class="text-sm text-muted mt-2">You have not been charged. Please check back soon.</p>
       <button type="button" onclick="resetDemoCheckout()" class="mt-6 w-full py-3.5 rounded-xl bg-gold text-obsidian font-display font-bold text-sm">Done</button>
     </div>
+  </div>
+
+  <!-- FLOATING GOLD SCROLL-TO-TOP BUTTON -->
+  <button id="top-fab" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Scroll to top" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-elevated/95 border border-gold/50 text-gold shadow-2xl flex items-center justify-center hover:bg-gold hover:text-obsidian transition-colors">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- PREMIUM TOAST NOTIFICATION -->
+  <div id="iron-toast" class="fixed bottom-6 left-1/2 z-[70] px-5 py-3 rounded-2xl bg-elevated/95 border border-gold/60 shadow-2xl flex items-center gap-2.5 backdrop-blur-md">
+    <span class="w-2 h-2 rounded-full bg-gold status-pulse"></span>
+    <span id="iron-toast-msg" class="font-mono text-xs text-white font-semibold tracking-wide"></span>
   </div>
 
   <script>
@@ -1003,6 +950,7 @@
     };
     let cart = [], sandboxLogs = [], sessionVol = 0;
 
+    // 1. HERO CANVAS
     (function () {
       const c = document.getElementById('hero-canvas'), ctx = c.getContext('2d');
       let w, h, pts = [], mx = -999, my = -999;
@@ -1032,6 +980,7 @@
       loop();
     })();
 
+    // 2. 3D TILT & SCROLL REVEAL
     document.querySelectorAll('.tilt-card').forEach(el => {
       el.addEventListener('mousemove', e => {
         const r = el.getBoundingClientRect();
@@ -1042,6 +991,7 @@
     const obs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
+    // 3. LIVE LOGBOOK SANDBOX
     function logSandboxSet() {
       const ex = document.getElementById('log-exercise').value;
       const load = parseFloat(document.getElementById('log-load').value) || 0;
@@ -1061,29 +1011,13 @@
       document.getElementById('log-tbody').innerHTML = sandboxLogs.map((s, idx) =>
         `<tr><td class="py-2.5 pr-4 text-gold">#${idx + 1}</td><td class="py-2.5 pr-4">${s.ex}</td><td class="py-2.5 pr-4">${s.load}kg × ${s.reps}</td><td class="py-2.5 pr-4">${s.rir}</td><td class="py-2.5 text-right text-white font-semibold">${s.vol} kg</td></tr>`
       ).join('');
+      showToast(`Logged ${ex}: ${load}kg × ${reps}`);
     }
 
+    // 4. 8-STEP PHYSIQUE SCAN
     const SCAN_TOTAL = 8;
     let scanStep = 1;
     const scanState = { sex: 'man', goal: 'cut', units: 'metric', pace: 'sustainable', exp: 'intermediate', days: 4, session: '60m', equipment: 'commercial', bottleneck: 'plateaus', recId: 'bundle' };
-
-    function setScanSex(sex) {
-      scanState.sex = sex;
-      const manBtn = document.getElementById('scan-sex-man');
-      const womanBtn = document.getElementById('scan-sex-woman');
-      if (sex === 'man') {
-        manBtn.className = 'py-2.5 rounded-xl font-display font-bold text-sm border bg-gold text-obsidian border-gold transition-all';
-        womanBtn.className = 'py-2.5 rounded-xl font-display font-bold text-sm border bg-obsidian text-gray-300 border-white/15 hover:border-gold/40 transition-all';
-      } else {
-        womanBtn.className = 'py-2.5 rounded-xl font-display font-bold text-sm border bg-gold text-obsidian border-gold transition-all';
-        manBtn.className = 'py-2.5 rounded-xl font-display font-bold text-sm border bg-obsidian text-gray-300 border-white/15 hover:border-gold/40 transition-all';
-      }
-    }
-
-    function checkScanAgeNotice() {
-      const age = parseFloat(document.getElementById('s-age').value) || 0;
-      document.getElementById('s-age-warning').classList.toggle('hidden', age >= 18);
-    }
 
     function renderScanStep(n) {
       scanStep = n;
@@ -1097,7 +1031,7 @@
       document.getElementById('scan-pct-label').textContent = `${pct}%`;
       document.getElementById('scan-progress-bar').style.width = `${pct}%`;
       document.getElementById('scan-back-btn').disabled = n === 1;
-      document.getElementById('scan-next-btn').textContent = n === SCAN_TOTAL ? 'Run Check →' : 'Continue →';
+      document.getElementById('scan-next-btn').textContent = n === SCAN_TOTAL ? 'Run Physique Scan →' : 'Continue →';
     }
     function pickScan(k, v, btn, auto) {
       scanState[k] = v;
@@ -1124,22 +1058,20 @@
       document.getElementById('scan-nav-footer').classList.add('hidden');
       document.getElementById('scan-analyzing').classList.remove('hidden');
 
-      const lines = ['Calculating Targets...', 'Calibrating Weekly Hard Volume...', 'Mapping Macro Rings & Trajectory...'];
+      const lines = ['Calculating your targets...', 'Mapping Weekly Hard Volume...', 'Building Macro Rings & Trajectory...'];
       let li = 0;
       const iv = setInterval(() => { li = (li + 1) % lines.length; document.getElementById('scan-status-line').textContent = lines[li]; }, 380);
 
       setTimeout(() => {
         clearInterval(iv);
         const age = parseFloat(document.getElementById('s-age').value) || 25;
-        const isUnder18 = age < 18;
         let hCm = scanState.units === 'metric' ? (parseFloat(document.getElementById('s-height-cm').value) || 178) : (((parseFloat(document.getElementById('s-height-ft').value) || 5) * 12 + (parseFloat(document.getElementById('s-height-in').value) || 10)) * 2.54);
         let wKg = scanState.units === 'metric' ? (parseFloat(document.getElementById('s-weight').value) || 80) : ((parseFloat(document.getElementById('s-weight').value) || 176) * 0.453592);
         let tKg = scanState.units === 'metric' ? (parseFloat(document.getElementById('s-target').value) || 74) : ((parseFloat(document.getElementById('s-target').value) || 163) * 0.453592);
-
         const sexOffset = scanState.sex === 'woman' ? -161 : 5;
         const maint = Math.round(((10 * wKg + 6.25 * hCm - 5 * age + sexOffset) * 1.55) / 25) * 25;
         const delta = scanState.goal === 'cut' ? (scanState.pace === 'aggressive' ? -550 : -400) : (scanState.goal === 'muscle' ? 250 : 0);
-        const target = Math.max(1400, maint + delta);
+        const target = Math.max(1200, maint + delta);
         const pLo = scanState.goal === 'cut' ? 2.0 : 1.6, pHi = scanState.goal === 'cut' ? 2.4 : 2.2;
         const loG = Math.round(wKg * pLo), hiG = Math.round(wKg * pHi), avgP = Math.round((loG + hiG) / 2);
         const fG = Math.round((target * 0.25) / 9), cG = Math.max(50, Math.round((target - avgP * 4 - fG * 9) / 4));
@@ -1147,13 +1079,8 @@
         const volNum = { beginner: 10, intermediate: 14, advanced: 18 }[scanState.exp];
         const wks = { aggressive: 8, sustainable: 12, mastery: 18 }[scanState.pace];
 
-        document.getElementById('r-under18-box').classList.toggle('hidden', !isUnder18);
-        document.getElementById('r-metrics-grid').classList.toggle('hidden', isUnder18);
-        document.getElementById('r-charts-grid').classList.toggle('hidden', isUnder18);
-        document.getElementById('r-traj-box').classList.toggle('hidden', isUnder18);
-
         document.getElementById('r-cal-target').textContent = `${target.toLocaleString()} kcal`;
-        document.getElementById('r-cal-delta').textContent = `${scanState.sex === 'woman' ? 'Woman' : 'Man'} • Maint: ${maint.toLocaleString()} (${delta >= 0 ? '+' : ''}${delta})`;
+        document.getElementById('r-cal-delta').textContent = `Maint: ${maint.toLocaleString()} (${delta >= 0 ? '+' : ''}${delta})`;
         document.getElementById('r-protein').textContent = `${loG}–${hiG} g`;
         document.getElementById('r-split').textContent = splitMap[scanState.days];
         document.getElementById('r-vol').textContent = `${volNum - 2}–${volNum + 2} sets/wk • 0–3 RIR`;
@@ -1172,150 +1099,88 @@
         const ys = scanState.goal === 'cut' ? 28 : 92, ye = scanState.goal === 'cut' ? 88 : 26;
         document.getElementById('r-chart-box').innerHTML = `<svg viewBox="0 0 400 115" class="w-full h-full"><line x1="0" y1="100" x2="400" y2="100" stroke="rgba(255,255,255,0.08)"/><path d="M 12 ${ys} C 140 ${ys}, 250 ${ye}, 388 ${ye}" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="${ys}" r="4.5" fill="#070709" stroke="#D4AF37" stroke-width="2"/><circle cx="388" cy="${ye}" r="5.5" fill="#F3D98B"/><text x="12" y="113" fill="#8E929B" font-size="9" font-family="JetBrains Mono">WK 01 (${wKg.toFixed(0)}kg)</text><text x="310" y="113" fill="#D4AF37" font-size="9" font-family="JetBrains Mono">WK ${wks} (${tKg.toFixed(0)}kg)</text></svg>`;
 
-        document.getElementById('r-actions').innerHTML = isUnder18
-          ? [
-              `Prioritize ${splitMap[scanState.days]} technique and 8–9 hours of sleep.`,
-              `Consult a qualified professional before setting calorie deficits or surpluses.`
-            ].map(t => `<li class="flex gap-2.5"><span class="text-gold font-bold">✓</span><span>${t}</span></li>`).join('')
-          : [
-              `Hit ${loG}–${hiG}g protein daily across 3–5 meals.`,
-              `Commit to ${splitMap[scanState.days]} with ${volNum - 2}–${volNum + 2} hard sets per muscle weekly.`,
-              `Log every session immediately and aim for 0–3 RIR.`
-            ].map(t => `<li class="flex gap-2.5"><span class="text-gold font-bold">✓</span><span>${t}</span></li>`).join('');
+        document.getElementById('r-actions').innerHTML = [
+          `Hit ${loG}–${hiG}g protein daily across 3–5 meals.`,
+          `Commit to ${splitMap[scanState.days]} with ${volNum - 2}–${volNum + 2} hard sets per muscle weekly.`,
+          `Log every session immediately and aim for 0–3 RIR.`
+        ].map(t => `<li class="flex gap-2.5"><span class="text-gold font-bold">✓</span><span>${t}</span></li>`).join('');
 
         scanState.recId = (scanState.bottleneck === 'diet' || scanState.bottleneck === 'recovery') ? 'book2' : (scanState.bottleneck === 'plateaus' ? 'book1' : 'bundle');
         const p = CATALOG[scanState.recId];
-        document.getElementById('r-rec-name').textContent = `${p.name} — $${p.price.toFixed(2)}`;
+        document.getElementById('r-rec-name').textContent = `${p.name} — $${p.price}`;
         document.getElementById('r-bundle-offer').classList.toggle('hidden', scanState.recId === 'bundle');
 
         document.getElementById('scan-analyzing').classList.add('hidden');
         document.getElementById('scan-results').classList.remove('hidden');
-      }, 950);
+      }, 1150);
     }
 
+    // 5. MODALS & ACCORDION
     function openPreview(id) { document.getElementById('pv-title').textContent = PREVIEWS[id].title; document.getElementById('pv-body').innerHTML = PREVIEWS[id].body; document.getElementById('preview-modal').classList.remove('hidden'); }
     function closePreview() { document.getElementById('preview-modal').classList.add('hidden'); }
-
-    function openCheatSheetModal() {
-      const hasScanResults = !document.getElementById('scan-results').classList.contains('hidden');
-      if (hasScanResults) {
-        openPersonalCheatSheetFromScan();
-      } else {
-        document.getElementById('cs-gate').classList.remove('hidden');
-        document.getElementById('cs-unlocked').classList.add('hidden');
-        document.getElementById('cs-modal').classList.remove('hidden');
-      }
-    }
-    function closeCheatSheetModal() { document.getElementById('cs-modal').classList.add('hidden'); }
-    function goToScanFromModal() { closeCheatSheetModal(); document.getElementById('scan').scrollIntoView({ behavior: 'smooth' }); }
-
-    function updateCheatSheetOwner(val) {
-      const clean = (val || '').trim();
-      document.getElementById('pcs-owner-title').textContent = clean ? `${clean.toUpperCase()} — BLUEPRINT` : 'CUSTOM BLUEPRINT';
-    }
-
-    function openPersonalCheatSheetFromScan() {
-      const age = parseFloat(document.getElementById('s-age').value) || 25;
-      const hCm = scanState.units === 'metric'
-        ? (parseFloat(document.getElementById('s-height-cm').value) || 178)
-        : (((parseFloat(document.getElementById('s-height-ft').value) || 5) * 12 + (parseFloat(document.getElementById('s-height-in').value) || 10)) * 2.54);
-      const wKg = scanState.units === 'metric'
-        ? (parseFloat(document.getElementById('s-weight').value) || 80)
-        : ((parseFloat(document.getElementById('s-weight').value) || 176) * 0.453592);
-      const cals = document.getElementById('r-cal-target').textContent || '2,100 kcal';
-      const protein = document.getElementById('r-protein').textContent || '160–192 g';
-      const split = document.getElementById('r-split').textContent || 'Upper / Lower 4d';
-      const vol = document.getElementById('r-vol').textContent || '12–16 sets/wk • 0–3 RIR';
-      const sleepHrs = parseFloat(document.getElementById('s-sleep-slider').value) || 7;
-      const calNum = parseInt(String(cals).replace(/[^\d]/g, ''), 10) || 2100;
-      const protNums = String(protein).match(/\d+/g);
-      const avgProt = protNums ? (protNums.length >= 2 ? Math.round((Number(protNums[0]) + Number(protNums[1])) / 2) : Number(protNums[0])) : Math.round(wKg * 2.0);
-      const fatG = Math.round((calNum * 0.25) / 9);
-      const carbG = Math.max(50, Math.round((calNum - avgProt * 4 - fatG * 9) / 4));
-
-      document.getElementById('pcs-date').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-      document.getElementById('pcs-sex-goal').textContent = `${scanState.sex === 'woman' ? 'Woman' : 'Man'} • ${scanState.goal.toUpperCase()}`;
-      document.getElementById('pcs-stats').textContent = `${age}y • ${Math.round(hCm)}cm • ${Math.round(wKg)}kg`;
-      document.getElementById('pcs-exp').textContent = scanState.exp;
-      document.getElementById('pcs-days').textContent = `${scanState.days} Days / Wk`;
-      document.getElementById('pcs-cals').textContent = cals;
-      document.getElementById('pcs-protein').textContent = protein;
-      document.getElementById('pcs-carbs-fats').textContent = `~${carbG}g C / ~${fatG}g F`;
-      document.getElementById('pcs-split').textContent = split;
-      document.getElementById('pcs-vol').textContent = vol;
-      document.getElementById('pcs-recovery').textContent = `${sleepHrs.toFixed(1)} hrs sleep target`;
-      document.getElementById('pcs-actions').innerHTML = [
-        `Hit ${protein} protein daily across 3–5 meals.`,
-        `Run ${split} with ${vol}.`,
-        `Log Load | Reps | RIR every session and review weekly averages.`
-      ].map((st, idx) => `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded border border-gold/60 text-gold font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span><span>${st}</span></li>`).join('');
-
-      updateCheatSheetOwner(document.getElementById('cs-owner-input').value);
-      document.getElementById('cs-gate').classList.add('hidden');
-      document.getElementById('cs-unlocked').classList.remove('hidden');
-      document.getElementById('cs-modal').classList.remove('hidden');
-    }
-
-    function downloadCheatSheetTxt() {
-      const owner = (document.getElementById('cs-owner-input').value || '').trim() || 'CUSTOM BLUEPRINT';
-      const lines = [
-        `IRON SIMPLIFIED — PERSONAL 1-PAGE CHEAT SHEET`,
-        `OWNER: ${owner.toUpperCase()}`,
-        `DATE: ${document.getElementById('pcs-date').textContent}`,
-        `==================================================`,
-        `SEX: ${scanState.sex} | GOAL: ${scanState.goal} | EXP: ${scanState.exp} | FREQUENCY: ${scanState.days} Days/Week`,
-        `CALORIES: ${document.getElementById('pcs-cals').textContent} | PROTEIN: ${document.getElementById('pcs-protein').textContent}`,
-        `SPLIT: ${document.getElementById('pcs-split').textContent} | ${document.getElementById('pcs-vol').textContent}`,
-        `RECOVERY: ${document.getElementById('pcs-recovery').textContent}`
-      ];
-      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `IRON-SIMPLIFIED-${owner.replace(/[^a-z0-9]/gi, '-').toLowerCase()}-cheat-sheet.txt`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    }
-
     document.querySelectorAll('.accordion-trigger').forEach(b => b.addEventListener('click', () => { const it = b.parentElement, o = it.classList.contains('open'); document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open')); if (!o) it.classList.add('open'); }));
 
+    // 6. CART DRAWER
     const cp = document.getElementById('cart-panel'), cb = document.getElementById('cart-backdrop');
     function openCart() { cb.classList.remove('hidden'); setTimeout(() => cb.classList.remove('opacity-0'), 10); cp.classList.remove('translate-x-full'); }
     function closeCart() { cb.classList.add('opacity-0'); cp.classList.add('translate-x-full'); setTimeout(() => cb.classList.add('hidden'), 300); }
     document.getElementById('cart-open-btn').addEventListener('click', openCart);
     document.getElementById('cart-close-btn').addEventListener('click', closeCart);
     cb.addEventListener('click', closeCart);
-    function addToCart(id) { if (!CATALOG[id]) return; const ids = new Set(cart.map(i => i.id).concat(id)); if (ids.has('bundle') || (ids.has('book1') && ids.has('book2'))) id = 'bundle'; cart = [{ ...CATALOG[id], qty: 1 }]; renderCart(); openCart(); }
+    function addToCart(id) {
+      if (!CATALOG[id]) return;
+      const ids = new Set(cart.map(i => i.id).concat(id));
+      const upgraded = (ids.has('book1') && ids.has('book2') && id !== 'bundle');
+      if (ids.has('bundle') || (ids.has('book1') && ids.has('book2'))) id = 'bundle';
+      cart = [{ ...CATALOG[id], qty: 1 }];
+      renderCart();
+      openCart();
+      showToast(upgraded ? 'Upgraded to Complete System Bundle — $28.99!' : `Added ${CATALOG[id].name} to cart`);
+    }
     function changeQty(id, d) { const f = cart.find(i => i.id === id); if (!f) return; f.qty += d; if (f.qty <= 0) cart = cart.filter(i => i.id !== id); renderCart(); }
     function renderCart() {
       const n = cart.reduce((s, i) => s + i.qty, 0), sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById('cart-count-badge').textContent = n; document.getElementById('cart-drawer-qty').textContent = n;
+      document.getElementById('cart-count-badge').textContent = n;
+      document.getElementById('cart-drawer-qty').textContent = n;
       document.getElementById('cart-subtotal-val').textContent = `$${sub.toFixed(2)}`;
       document.getElementById('cart-checkout-btn').disabled = !cart.length;
       document.getElementById('cart-list').innerHTML = cart.length ? cart.map(i => `<div class="p-4 rounded-2xl bg-elevated border border-white/10 space-y-2"><div class="flex justify-between"><div><h4 class="font-display text-sm font-bold text-white">${i.name}</h4><p class="font-mono text-[10px] text-muted">${i.sub}</p></div><button onclick="changeQty('${i.id}',-99)" class="text-muted hover:text-red-400">✕</button></div><div class="flex justify-between items-center pt-2 border-t border-white/5"><span class="font-mono text-xs text-muted">Digital download</span><span class="font-mono text-sm font-bold text-gold">$${(i.price * i.qty).toFixed(2)}</span></div></div>`).join('') : '<p class="text-center text-muted text-sm py-12">Your cart is empty.</p>';
     }
+    // Paste your Gumroad product links here
     const CHECKOUT_LINKS = { book1: '', book2: '', bundle: '' };
     document.getElementById('cart-checkout-btn').addEventListener('click', () => {
       if (!cart.length) return;
       const url = CHECKOUT_LINKS[cart[0].id];
-      if (url) {
-        try {
-          const parsed = new URL(url);
-          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-            window.location.href = parsed.toString();
-            return;
-          }
-        } catch (_) {}
-      }
+      if (url) { window.location.href = url; return; }
       closeCart();
       document.getElementById('checkout-done-modal').classList.remove('hidden');
     });
     function resetDemoCheckout() { document.getElementById('checkout-done-modal').classList.add('hidden'); }
 
-    renderScanStep(1); renderCart();
-    document.querySelectorAll('#m-menu a, #m-menu button').forEach(e => e.addEventListener('click', () => document.getElementById('m-menu').open = false));
+    // 7. SCROLL PROGRESS, SCROLL-TO-TOP & TOAST
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('scroll-progress-bar');
+      const fab = document.getElementById('top-fab');
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      if (bar) bar.style.width = docHeight > 0 ? `${Math.min(100, (scrollTop / docHeight) * 100)}%` : '0%';
+      if (fab) fab.classList.toggle('show', scrollTop > 480);
+    }, { passive: true });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('iron-toast');
+      const m = document.getElementById('iron-toast-msg');
+      if (!t || !m) return;
+      m.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    renderScanStep(1);
+    renderCart();
+    document.querySelectorAll('#m-menu a').forEach(e => e.addEventListener('click', () => document.getElementById('m-menu').open = false));
   </script>
 </body>
 </html>
