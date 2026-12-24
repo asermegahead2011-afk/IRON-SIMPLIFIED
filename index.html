@@ -246,6 +246,7 @@
         <a href="#scan" class="hover:text-gold transition-colors">Physique Scan</a>
         <a href="#system" class="hover:text-gold transition-colors">System</a>
         <a href="#storefront" class="hover:text-gold transition-colors">Playbooks</a>
+        <a href="#reviews" class="hover:text-gold transition-colors">Reviews</a>
         <a href="#logbook" class="hover:text-gold transition-colors">Logbook</a>
         <a href="#faq" class="hover:text-gold transition-colors">FAQ</a>
       </nav>
@@ -257,6 +258,7 @@
             <a class="py-3 text-white" href="#scan">Physique Scan</a>
             <a class="py-3 text-white" href="#system">System</a>
             <a class="py-3 text-white" href="#storefront">Playbooks</a>
+            <a class="py-3 text-white" href="#reviews">Reviews</a>
             <a class="py-3 text-white" href="#logbook">Logbook</a>
             <a class="py-3 text-white" href="#faq">FAQ</a>
           </div>
@@ -780,7 +782,65 @@
     </div>
   </section>
 
-  <!-- 5. LIVE INTERACTIVE LOGBOOK SANDBOX -->
+  <!-- 5. COMMUNITY REVIEWS & RATINGS -->
+  <section id="reviews" class="py-20 sm:py-28 border-t border-white/[0.06]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Community Feedback</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Ratings &amp; Reviews</h2>
+        <p class="text-muted text-sm sm:text-base mt-2">No fake testimonials. Share your honest experience with IRON SIMPLIFIED—verified reader reviews are featured here.</p>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-6 items-start">
+        <!-- Empty / Verified Reviews Board -->
+        <div class="md:col-span-7 glass-panel rounded-3xl p-7 sm:p-8 border border-white/10 space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-gold text-lg tracking-wider">★★★★★</span>
+              <span class="font-mono text-xs text-muted uppercase">Verified Buyers</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/30 font-mono text-[10px] text-gold uppercase">Real Reviews Only</span>
+          </div>
+          <div id="reviews-list" class="space-y-4">
+            <div class="p-6 rounded-2xl bg-obsidian border border-dashed border-white/15 text-center space-y-2">
+              <p class="font-display font-bold text-white text-base">Be one of the first to leave a verified review</p>
+              <p class="text-xs text-muted max-w-sm mx-auto">We only publish genuine feedback from lifters using the playbooks and logbook. Submit yours using the rating form.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit a Rating Form (Sends to iron.simplified1@gmail.com) -->
+        <form id="review-form" class="md:col-span-5 glass-panel rounded-3xl p-7 sm:p-8 border border-gold/25 space-y-4">
+          <h3 class="font-display text-xl font-bold text-white">Rate the System</h3>
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Your Rating</label>
+            <div id="star-picker" class="flex items-center gap-2 text-2xl cursor-pointer select-none">
+              <button type="button" data-star="1" class="text-gold transition-transform hover:scale-110">★</button>
+              <button type="button" data-star="2" class="text-gold transition-transform hover:scale-110">★</button>
+              <button type="button" data-star="3" class="text-gold transition-transform hover:scale-110">★</button>
+              <button type="button" data-star="4" class="text-gold transition-transform hover:scale-110">★</button>
+              <button type="button" data-star="5" class="text-gold transition-transform hover:scale-110">★</button>
+              <span id="star-label" class="font-mono text-xs text-gold ml-2">5 / 5</span>
+            </div>
+          </div>
+          <div>
+            <label for="rev-name" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Name</label>
+            <input id="rev-name" type="text" required placeholder="e.g., Omar M." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-white placeholder:text-muted/60 focus:outline-none" />
+          </div>
+          <div>
+            <label for="rev-text" class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Your Review</label>
+            <textarea id="rev-text" rows="3" required placeholder="What helped you most in the playbooks or scan?" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-gold text-sm text-white placeholder:text-muted/60 focus:outline-none resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl btn-gold font-display font-bold text-sm">
+            Submit Review
+          </button>
+          <p class="font-mono text-[10px] text-muted text-center">Sent to <span class="text-gold">iron.simplified1@gmail.com</span></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LIVE INTERACTIVE LOGBOOK SANDBOX -->
   <section id="logbook" class="py-20 sm:py-28 border-t border-white/[0.06] bg-elevated/35">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
       <div class="text-center max-w-2xl mx-auto mb-12">
@@ -855,7 +915,7 @@
     </div>
   </section>
 
-  <!-- 6. FAQ & FOOTER -->
+  <!-- 7. FAQ & FOOTER -->
   <section id="faq" class="py-20 border-t border-white/10">
     <div class="max-w-3xl mx-auto px-4">
       <h2 class="font-display font-bold text-3xl text-center mb-8">Questions</h2>
@@ -948,7 +1008,7 @@
       book2: { title: 'Chapter 1: Daily Protein & Distribution', body: '<p><strong>The Bottleneck:</strong> Obsessing over a post-workout shake while missing total daily protein.</p><p><strong>The Evidence Rule:</strong> Aim for <strong>1.6–2.2 g/kg/day</strong> for lean gain/maintenance, and <strong>2.0–2.4 g/kg/day</strong> during cuts.</p><div class="p-4 rounded-xl bg-obsidian border border-white/10 font-mono text-xs text-gold">✓ Split across 3–5 meals<br/>✓ ~25–40g quality protein per feeding<br/>✓ Track weekly calorie averages</div>' },
       bundle: { title: 'Complete System Bundle Contents', body: '<p>Includes full PDF editions of <strong>Training &amp; Execution</strong> and <strong>Fuel &amp; Recovery</strong>, plus the editable <strong>Weekly Logbook CSV</strong> for Google Sheets or Excel.</p><div class="p-4 rounded-xl bg-obsidian border border-gold/30 font-mono text-xs text-gold">✓ Book 1 (PDF)<br/>✓ Book 2 (PDF)<br/>✓ Editable Logbook (CSV)</div>' }
     };
-    let cart = [], sandboxLogs = [], sessionVol = 0;
+    let cart = [], sandboxLogs = [], sessionVol = 0, selectedStars = 5;
 
     // 1. HERO CANVAS
     (function () {
@@ -1115,12 +1175,47 @@
       }, 1150);
     }
 
-    // 5. MODALS & ACCORDION
+    // 5. REVIEWS STAR PICKER & FORM
+    document.querySelectorAll('#star-picker button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedStars = Number(btn.dataset.star);
+        document.querySelectorAll('#star-picker button').forEach(b => {
+          b.className = Number(b.dataset.star) <= selectedStars
+            ? 'text-gold transition-transform hover:scale-110'
+            : 'text-white/20 transition-transform hover:scale-110';
+        });
+        document.getElementById('star-label').textContent = `${selectedStars} / 5`;
+      });
+    });
+
+    document.getElementById('review-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('rev-name').value.trim();
+      const text = document.getElementById('rev-text').value.trim();
+      if (!name || !text) return;
+
+      const list = document.getElementById('reviews-list');
+      if (list.querySelector('.border-dashed')) list.innerHTML = '';
+      const card = document.createElement('div');
+      card.className = 'p-4 rounded-2xl bg-obsidian border border-gold/25 space-y-1.5 step-in';
+      const starsStr = '★'.repeat(selectedStars) + '☆'.repeat(5 - selectedStars);
+      card.innerHTML = `<div class="flex items-center justify-between"><span class="font-display font-bold text-white text-sm">${name.replace(/</g, '&lt;')}</span><span class="text-gold text-xs tracking-wider">${starsStr}</span></div><p class="text-xs text-gray-200 leading-relaxed">${text.replace(/</g, '&lt;')}</p><p class="font-mono text-[10px] text-muted">Pending verification • Preview</p>`;
+      list.prepend(card);
+
+      const subject = encodeURIComponent(`IRON SIMPLIFIED Review (${selectedStars}/5) — ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nRating: ${selectedStars}/5\n\nReview:\n${text}`);
+      window.open(`mailto:iron.simplified1@gmail.com?subject=${subject}&body=${body}`, '_blank');
+
+      e.target.reset();
+      showToast('Thank you! Review ready to send.');
+    });
+
+    // 6. MODALS & ACCORDION
     function openPreview(id) { document.getElementById('pv-title').textContent = PREVIEWS[id].title; document.getElementById('pv-body').innerHTML = PREVIEWS[id].body; document.getElementById('preview-modal').classList.remove('hidden'); }
     function closePreview() { document.getElementById('preview-modal').classList.add('hidden'); }
     document.querySelectorAll('.accordion-trigger').forEach(b => b.addEventListener('click', () => { const it = b.parentElement, o = it.classList.contains('open'); document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open')); if (!o) it.classList.add('open'); }));
 
-    // 6. CART DRAWER
+    // 7. CART DRAWER
     const cp = document.getElementById('cart-panel'), cb = document.getElementById('cart-backdrop');
     function openCart() { cb.classList.remove('hidden'); setTimeout(() => cb.classList.remove('opacity-0'), 10); cp.classList.remove('translate-x-full'); }
     function closeCart() { cb.classList.add('opacity-0'); cp.classList.add('translate-x-full'); setTimeout(() => cb.classList.add('hidden'), 300); }
@@ -1157,7 +1252,7 @@
     });
     function resetDemoCheckout() { document.getElementById('checkout-done-modal').classList.add('hidden'); }
 
-    // 7. SCROLL PROGRESS, SCROLL-TO-TOP & TOAST
+    // 8. SCROLL PROGRESS, SCROLL-TO-TOP & TOAST
     window.addEventListener('scroll', () => {
       const bar = document.getElementById('scroll-progress-bar');
       const fab = document.getElementById('top-fab');
